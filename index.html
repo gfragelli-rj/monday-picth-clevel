@@ -3,10 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>De Departamental a Enterprise — monday.com</title>
+<title>De Departamental a Enterprise — monday.com · IA</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
-:root{--text-display:10.5vmin;--text-h1:8vmin;--text-h2:6vmin;--text-h3:4vmin;--text-h4:3vmin;--text-body:2.2vmin;--text-body-sm:1.8vmin;--text-caption:1.4vmin;--weight-light:400;--weight-regular:400;--weight-medium:600;--weight-semibold:600;--leading-tight:1.1;--leading-snug:1.3;--leading-normal:1.5;--leading-relaxed:1.7;--tracking-tight:0;--tracking-normal:0;--tracking-none:0;--color-bg:#000000;--color-surface:#232427;--color-surface-alt:#2D3035;--color-text:#ffffff;--color-text-secondary:#c3ced8;--color-text-muted:#a0a0a0;--color-purple:#6164ff;--color-purple-light:#8A99FF;--color-red:#ff3d57;--color-yellow:#ffcb00;--color-green:#00c875;--color-border:rgba(255,255,255,0.15);--color-border-strong:rgba(255,255,255,0.8);--radius-xs:0.5vmin;--radius-sm:1vmin;--radius-md:2vmin;--radius-lg:3vmin;--radius-xl:4vmin;--radius-full:999px;--space-1:0.5vmin;--space-2:1vmin;--space-3:1.5vmin;--space-4:2vmin;--space-5:3vmin;--space-6:4vmin;--space-7:5vmin;--space-8:6vmin;--space-9:8vmin;--space-10:10vmin;--slide-padding-y:8vmin;--slide-padding-x:10vmin}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+:root{
+--text-display:10.5vmin;--text-h1:8vmin;--text-h2:5.6vmin;--text-h3:3.8vmin;--text-h4:2.9vmin;--text-body:2.15vmin;--text-body-sm:1.75vmin;--text-caption:1.4vmin;
+--weight-regular:400;--weight-medium:500;--weight-semibold:600;
+--leading-tight:1.1;--leading-snug:1.3;--leading-normal:1.5;--leading-relaxed:1.7;
+--color-bg:#000000;--color-surface:#232427;--color-surface-alt:#2D3035;--color-text:#ffffff;--color-text-secondary:#c3ced8;--color-text-muted:#a0a0a0;
+--color-purple:#6164ff;--color-purple-light:#8A99FF;--color-red:#ff3d57;--color-yellow:#ffcb00;--color-green:#00c875;
+--color-border:rgba(255,255,255,0.15);
+--radius-sm:1vmin;--radius-md:2vmin;--radius-lg:3vmin;--radius-full:999px;
+--space-1:0.5vmin;--space-2:1vmin;--space-3:1.5vmin;--space-4:2vmin;--space-5:3vmin;--space-6:4vmin;--space-7:5vmin;--space-8:6vmin;--space-9:8vmin;--space-10:10vmin;
+--slide-padding-y:7vmin;--slide-padding-x:9vmin}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:'Poppins',sans-serif;background-color:var(--color-bg);color:var(--color-text)}
 body{display:flex;justify-content:center;align-items:center}
@@ -14,435 +23,737 @@ h1,h2,h3,h4,h5,h6{margin:0;line-height:var(--leading-tight)}
 .slide-container{width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;overflow:hidden;padding:var(--slide-padding-y) var(--slide-padding-x)}
 .slide-container:not(.slide-active){display:none!important}
 .tmpl-cover.slide-active{display:flex;flex-direction:column;justify-content:center;align-items:center}
-.tmpl-twocol.slide-active{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-9);align-items:center}
+.tmpl-twocol.slide-active{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);align-items:center}
 .tmpl-compare.slide-active{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);align-items:stretch}
-.tmpl-features.slide-active{display:grid;grid-template-columns:0.6fr 1.4fr;gap:var(--space-9);align-items:center}
-.tmpl-content-img.slide-active{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-9);align-items:center}
-.tmpl-stats.slide-active{display:flex;flex-direction:column;justify-content:center;gap:var(--space-7)}
+.tmpl-features.slide-active{display:grid;grid-template-columns:0.6fr 1.4fr;gap:var(--space-8);align-items:center}
+.tmpl-content-img.slide-active{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--space-8);align-items:center}
+.tmpl-stats.slide-active{display:flex;flex-direction:column;justify-content:center;gap:var(--space-6)}
 .tmpl-steps.slide-active{display:flex;flex-direction:column;justify-content:center;gap:var(--space-6)}
 .tmpl-3col.slide-active{display:flex;flex-direction:column;gap:var(--space-5)}
 .tmpl-quote.slide-active{display:flex;justify-content:center;align-items:stretch}
+.tmpl-full.slide-active{display:flex;flex-direction:column;justify-content:center;gap:var(--space-5)}
 .highlight{color:var(--color-yellow);font-weight:inherit}
-.highlight--bold{color:inherit;font-weight:var(--weight-semibold)}
 .text-muted{color:var(--color-text-muted)}
 .text-secondary{color:var(--color-text-secondary)}
-.text-purple{color:var(--color-purple)}
-.text-green{color:var(--color-green)}
-.text-yellow{color:var(--color-yellow)}
-.step-card{background-color:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-6);display:flex;flex-direction:column;justify-content:center;gap:var(--space-4)}
-.step-number{font-size:var(--text-h1);font-weight:var(--weight-semibold);line-height:1;margin:0}
-.step-text{font-size:var(--text-body);font-weight:var(--weight-regular);line-height:var(--leading-normal);color:var(--color-text-secondary);margin:0}
-.dot-purple{color:var(--color-purple)}
-.dot-yellow{color:var(--color-yellow)}
-.dot-green{color:var(--color-green)}
-.quote-box{position:relative;background-color:var(--color-surface);width:100%;border-radius:var(--radius-md);padding:var(--space-10);display:flex;flex-direction:column;justify-content:space-between}
-.quote-mark{position:absolute;top:var(--space-6);left:var(--space-10);font-size:7vmin;line-height:1;color:var(--color-purple);user-select:none}
-.quote-text{font-size:var(--text-h2);font-weight:var(--weight-semibold);line-height:var(--leading-snug);padding-top:var(--space-5);margin:0}
-.attribution{display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-7)}
-.attribution .person-name{font-size:var(--text-body);font-weight:var(--weight-semibold)}
-.attribution .person-title{font-size:var(--text-body);font-weight:var(--weight-regular);color:var(--color-text-secondary)}
-.stat-block{display:flex;flex-direction:column;gap:var(--space-1)}
-.stat-value{font-size:var(--text-h1);font-weight:var(--weight-medium);line-height:1}
-.stat-label{font-size:var(--text-body-sm);color:var(--color-text-secondary);line-height:var(--leading-snug)}
-html,body,h1,h2,h3,h4,h5,h6,p,span,div,li,a,.slide-container,.slide-container *{font-family:'Poppins',sans-serif!important}
-.slide-container,.slide-container *{letter-spacing:normal!important}
-em,i,.italic{font-style:normal!important}
-.slide-container h1,.slide-container h2,.slide-container h3,.slide-container h4{letter-spacing:0!important}
+.text-purple{color:var(--color-purple)}.text-green{color:var(--color-green)}.text-yellow{color:var(--color-yellow)}.text-red{color:var(--color-red)}
+html,body,.slide-container,.slide-container *{font-family:'Poppins',sans-serif!important;letter-spacing:normal!important}
 
-/* monday logo */
-.monday-logo{height:4vmin;width:auto;max-width:15vmin}
-.logo-container{position:absolute;bottom:var(--space-8);display:flex;justify-content:center;width:calc(100% - 2*var(--slide-padding-x))}
+/* ---------- animation engine ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(3.2vmin)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{0%{opacity:0;transform:scale(.8)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes pulseGlow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-1vmin)}}
+.slide-active .anim{opacity:0;animation:fadeUp .6s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d,0s)}
+.slide-active .anim-fade{opacity:0;animation:fadeIn .7s ease forwards;animation-delay:var(--d,0s)}
+.slide-active .anim-pop{opacity:0;animation:popIn .55s cubic-bezier(.2,.8,.3,1.2) forwards;animation-delay:var(--d,0s)}
+.slide-active svg .draw{stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);animation:drawLine .7s ease forwards;animation-delay:var(--d,0s)}
+.slide-active svg .g{opacity:0;animation:fadeIn .5s ease forwards;animation-delay:var(--d,0s)}
+.slide-active svg .gp{opacity:0;transform-box:fill-box;transform-origin:center;animation:popIn .5s cubic-bezier(.2,.8,.3,1.2) forwards;animation-delay:var(--d,0s)}
+.pulse{animation:pulseGlow 2.4s ease-in-out infinite}
 
-/* Slide tag/label */
-.slide-tag{font-size:var(--text-caption);font-weight:var(--weight-semibold);color:var(--color-purple);letter-spacing:0.06em;margin-bottom:var(--space-3);display:block}
+/* progress + counter + brand */
+.progress{position:fixed;top:0;left:0;height:0.5vmin;background:var(--color-purple);z-index:120;transition:width .35s ease}
+.monday-logo{height:3.6vmin;width:auto}
+.logo-container{position:absolute;bottom:var(--space-7);display:flex;justify-content:center;width:calc(100% - 2*var(--slide-padding-x))}
+.brand-corner{position:fixed;top:2.4vmin;left:2.8vmin;z-index:110;display:flex;align-items:center;gap:1vmin;opacity:.9}
+.brand-corner .dot{width:1.5vmin;height:1.5vmin;border-radius:50%}
+.brand-corner .t{font-size:1.5vmin;color:var(--color-text-muted);font-weight:600}
 
-/* Bullet list */
+.slide-tag{font-size:var(--text-caption);font-weight:var(--weight-semibold);color:var(--color-purple);letter-spacing:0.08em;margin-bottom:var(--space-2);display:block;text-transform:uppercase}
 .bullet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-4)}
-.bullet-list li{font-size:var(--text-body);color:var(--color-text-secondary);line-height:var(--leading-normal);padding-left:2vmin;position:relative}
-.bullet-list li::before{content:"·";position:absolute;left:0;color:var(--color-purple);font-weight:700;font-size:1.5em;line-height:0.9}
+.bullet-list li{font-size:var(--text-body);color:var(--color-text-secondary);line-height:var(--leading-normal);padding-left:2.4vmin;position:relative}
+.bullet-list li::before{content:"";position:absolute;left:0;top:0.9vmin;width:0.9vmin;height:0.9vmin;border-radius:50%;background:var(--color-purple)}
 
-/* Feature card */
-.feature-card{background-color:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-5) var(--space-6);display:flex;flex-direction:column;gap:var(--space-3)}
-.feature-card h4{font-size:var(--text-h4);font-weight:var(--weight-semibold);margin:0;line-height:var(--leading-tight)}
+.step-card{background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)}
+.step-number{font-size:var(--text-h1);font-weight:600;line-height:1}
+.step-text{font-size:var(--text-body-sm);color:var(--color-text-secondary);line-height:var(--leading-normal);margin:0}
+
+.quote-box{position:relative;background:var(--color-surface);width:100%;border-radius:var(--radius-md);padding:var(--space-10);display:flex;flex-direction:column;justify-content:space-between}
+.quote-mark{position:absolute;top:var(--space-6);left:var(--space-10);font-size:7vmin;line-height:1;color:var(--color-purple)}
+.quote-text{font-size:var(--text-h2);font-weight:600;line-height:var(--leading-snug);padding-top:var(--space-5);margin:0}
+.attribution{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-7)}
+.attribution .person-name{font-size:var(--text-body);font-weight:600}
+.attribution .person-title{font-size:var(--text-body);color:var(--color-text-secondary)}
+
+.feature-card{background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);display:flex;flex-direction:column;gap:var(--space-2)}
+.feature-card h4{font-size:var(--text-h4);font-weight:600;margin:0}
 .feature-card p{font-size:var(--text-body-sm);color:var(--color-text-secondary);margin:0;line-height:var(--leading-normal)}
-.feature-card .fc-tag{font-size:var(--text-caption);color:var(--color-purple);font-weight:600;margin-bottom:var(--space-1)}
+.feature-card .fc-tag{font-size:var(--text-caption);color:var(--color-purple);font-weight:600}
 .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);height:100%}
 
-/* Compare panels */
-.compare-panel{border-radius:var(--radius-md);padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-5)}
-.compare-panel h3{font-size:var(--text-h3);font-weight:var(--weight-semibold);margin:0;line-height:var(--leading-tight)}
-.compare-panel.panel-monday{background-color:var(--color-purple)}
-.compare-panel.panel-other{background-color:var(--color-surface)}
-.compare-item{display:flex;align-items:flex-start;gap:var(--space-3);font-size:var(--text-body);color:var(--color-text-secondary);line-height:var(--leading-normal)}
-.compare-item .ci-dot{width:0.6vmin;height:0.6vmin;border-radius:50%;background:currentColor;margin-top:0.9vmin;flex-shrink:0}
-.compare-panel.panel-monday .compare-item{color:rgba(255,255,255,0.85)}
-.compare-panel.panel-monday .compare-item .ci-dot{background:white}
+.compare-panel{border-radius:var(--radius-md);padding:var(--space-7);display:flex;flex-direction:column;gap:var(--space-4)}
+.compare-panel h3{font-size:var(--text-h3);font-weight:600;margin:0}
+.compare-panel.panel-monday{background:var(--color-purple)}
+.compare-panel.panel-other{background:var(--color-surface)}
+.compare-item{display:flex;align-items:flex-start;gap:var(--space-3);font-size:var(--text-body-sm);color:var(--color-text-secondary);line-height:var(--leading-normal)}
+.compare-item .ci-dot{width:0.7vmin;height:0.7vmin;border-radius:50%;background:currentColor;margin-top:0.9vmin;flex-shrink:0}
+.panel-monday .compare-item{color:rgba(255,255,255,0.9)}.panel-monday .compare-item .ci-dot{background:#fff}
 
-/* Stat grid for slide 8 */
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
-.stat-tile{background-color:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-6) var(--space-7);display:flex;flex-direction:column;gap:var(--space-3)}
-.stat-tile .st-num{font-size:var(--text-h1);font-weight:var(--weight-semibold);line-height:1}
-.stat-tile .st-q{font-size:var(--text-h4);font-weight:var(--weight-semibold);color:var(--color-text);margin:0}
+.stat-tile{background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-5) var(--space-6);display:flex;flex-direction:column;gap:var(--space-2)}
+.stat-tile .st-num{font-size:var(--text-h1);font-weight:600;line-height:1}
+.stat-tile .st-q{font-size:var(--text-h4);font-weight:600}
 .stat-tile .st-sub{font-size:var(--text-body-sm);color:var(--color-text-muted);line-height:var(--leading-normal)}
 
-/* Client cards for slide 10 */
 .client-row{display:flex;gap:var(--space-4)}
-.client-card{flex:1;background-color:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-5) var(--space-6);display:flex;flex-direction:column;gap:var(--space-2)}
-.client-card .cc-name{font-size:var(--text-h4);font-weight:var(--weight-semibold);color:var(--color-text);margin:0}
+.client-card{flex:1;background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);display:flex;flex-direction:column;gap:var(--space-2)}
+.client-card .cc-name{font-size:var(--text-h4);font-weight:600}
 .client-card .cc-area{font-size:var(--text-body-sm);color:var(--color-purple);font-weight:600}
-.client-card .cc-desc{font-size:var(--text-body-sm);color:var(--color-text-muted);line-height:var(--leading-normal)}
+.client-card .cc-desc{font-size:1.5vmin;color:var(--color-text-muted);line-height:var(--leading-normal)}
 
-/* Diagram wrapper for slides 5 and 7 */
 .diagram-col{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
-.diagram-col svg{width:100%;height:100%;max-height:38vmin}
+.diagram-col svg{width:100%;height:100%;max-height:44vmin}
+.diagram-wide{width:100%;display:flex;align-items:center;justify-content:center}
+.diagram-wide svg{width:100%;height:auto;max-height:38vmin}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
 
-/* Slide 4 steps row */
-.steps-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-5)}
+.metric-row{display:flex;gap:var(--space-4);flex-wrap:wrap}
+.metric{background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);flex:1;min-width:22%}
+.metric .m-num{font-size:var(--text-h2);font-weight:600;line-height:1}
+.metric .m-lbl{font-size:1.5vmin;color:var(--color-text-muted);margin-top:var(--space-2)}
+
+.chip{display:inline-flex;align-items:center;gap:0.8vmin;background:var(--color-surface-alt);border-radius:var(--radius-full);padding:0.8vmin 1.8vmin;font-size:1.5vmin;color:var(--color-text-secondary)}
+.chip .cd{width:1vmin;height:1vmin;border-radius:50%}
 </style>
 </head>
 <body>
+<div class="progress" id="prog"></div>
+<div class="brand-corner"><span class="dot" style="background:var(--color-red)"></span><span class="dot" style="background:var(--color-yellow)"></span><span class="dot" style="background:var(--color-green)"></span><span class="t">monday.com&nbsp;·&nbsp;C-Level &amp; IA</span></div>
 
-<!-- ════════════════ SLIDE 1 — COVER ════════════════ -->
-<div class="slide-container tmpl-cover slide-1" data-slide-index="0">
-  <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-5);text-align:center;max-width:80%">
-    <h1 style="font-size:var(--text-h1);font-weight:600;line-height:var(--leading-tight)">
+<!-- ═════ SLIDE 1 — COVER ═════ -->
+<div class="slide-container tmpl-cover" data-slide-index="0">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-5);text-align:center;max-width:82%">
+    <span class="slide-tag anim" style="--d:.05s">Pitch executivo · Gabriel Dornella</span>
+    <h1 class="anim" style="--d:.15s;font-size:var(--text-h1);font-weight:600;line-height:var(--leading-tight)">
       De Departamental<br>a <span class="highlight">Enterprise</span>
     </h1>
-    <h3 style="font-size:var(--text-h3);font-weight:400;color:var(--color-text-secondary);max-width:70%;line-height:var(--leading-snug)">
-      Como crescer o ticket médio posicionando a monday.com para o C-Level
+    <h3 class="anim" style="--d:.35s;font-size:var(--text-h3);font-weight:400;color:var(--color-text-secondary);max-width:72%;line-height:var(--leading-snug)">
+      Como crescer o ticket médio posicionando a monday.com — e a IA que executa — para o C-Level
     </h3>
-    <p style="font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:var(--space-4)">
-      Gabriel Dornella &nbsp;·&nbsp; Referência de posicionamento enterprise
-    </p>
+    <div class="anim" style="--d:.55s;display:flex;gap:var(--space-3);margin-top:var(--space-3)">
+      <span class="chip"><span class="cd" style="background:var(--color-purple)"></span>O padrão universal</span>
+      <span class="chip"><span class="cd" style="background:var(--color-yellow)"></span>IA que executa</span>
+      <span class="chip"><span class="cd" style="background:var(--color-green)"></span>Portfólio &amp; ROI</span>
+    </div>
   </div>
-  <div class="logo-container">
-    <svg class="monday-logo" width="282" height="50" viewBox="0 0 282 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.68474 35.762C3.70108 35.7602 1.87466 34.7272 0.914601 33.0642C-0.0454546 31.4011 0.0120846 29.3698 1.06488 27.7591L10.8879 12.7341C11.8969 11.0981 13.7529 10.1154 15.7356 10.1675C17.7182 10.2196 19.5153 11.2982 20.4292 12.9847C21.3431 14.6713 21.2298 16.7001 20.1335 18.2836L10.3163 33.3086C9.31775 34.8373 7.56703 35.7647 5.68474 35.762Z" fill="#FB275D"/><path d="M22.4209 35.7618C20.4405 35.7601 18.6171 34.7296 17.6586 33.0704C16.7001 31.4113 16.7576 29.3849 17.8086 27.778L27.6127 12.7887C28.6058 11.1288 30.4684 10.1226 32.4659 10.1668C34.4635 10.211 36.2755 11.2985 37.1875 13.0005C38.0995 14.7025 37.9651 16.7459 36.8373 18.325L27.0332 33.3143C26.0386 34.836 24.296 35.7607 22.4209 35.7618Z" fill="#FFCC00"/><path d="M38.7383 35.7925C41.7384 35.7925 44.1705 33.3647 44.1705 30.3698C44.1705 27.3749 41.7384 24.947 38.7383 24.947C35.7382 24.947 33.3062 27.3749 33.3062 30.3698C33.3062 33.3647 35.7382 35.7925 38.7383 35.7925Z" fill="#00CA72"/><path d="M214.619 45.1879L219.096 34.827L209.273 11.9539H217.531L223.138 26.749L228.875 11.9539H236.786L222.617 45.1879H214.619Z" fill="white"/><path d="M191.966 11.6026C195.617 11.6026 198.181 13.2709 199.485 15.4221V11.9538H206.918V36.4513H199.485V32.983C198.138 35.1342 195.574 36.8025 191.966 36.8025C186.011 36.8025 181.317 31.8855 181.317 24.1587C181.317 16.4318 186.011 11.6026 191.966 11.6026ZM188.88 24.1587C188.88 28.066 191.357 30.2611 194.183 30.2611C197.008 30.2611 199.485 28.1099 199.485 24.2026C199.485 20.2952 197.008 18.144 194.183 18.144C191.357 18.144 188.88 20.2513 188.88 24.1587Z" fill="white"/><path d="M163.184 11.6027C166.4 11.6027 169.138 13.0954 170.616 15.3344V3.96375H178.092V36.4515H170.616V32.9393C169.312 35.1783 166.748 36.8027 163.14 36.8027C157.186 36.8027 152.491 31.8856 152.491 24.1588C152.491 16.432 157.186 11.6027 163.184 11.6027ZM160.054 24.1588C160.054 28.0661 162.532 30.2612 165.357 30.2612C168.182 30.2612 170.66 28.11 170.66 24.2027C170.66 20.2954 168.182 18.1442 165.357 18.1442C162.532 18.1442 160.054 20.2515 160.054 24.1588Z" fill="white"/><path d="M142.006 23.1489C142.006 19.8123 140.137 17.9684 137.356 17.9684C134.487 17.9684 132.661 19.8123 132.661 23.1489V36.4513H125.229V11.9538H132.661V15.2465C134.139 13.1392 136.747 11.6904 140.007 11.6904C145.657 11.6904 149.395 15.5538 149.395 22.1392V36.4513H142.006V23.1489Z" fill="white"/><path d="M109.31 37.022C102.182 37.022 96.8359 32.1927 96.8359 24.2025C96.8359 16.2123 102.312 11.383 109.441 11.383C116.569 11.383 122.045 16.2123 122.045 24.2025C122.045 32.1927 116.482 37.022 109.31 37.022ZM104.355 24.2025C104.355 28.3293 106.659 30.3049 109.31 30.3049C111.962 30.3049 114.483 28.3293 114.483 24.2025C114.483 20.0318 112.005 18.1001 109.397 18.1001C106.746 18.1001 104.355 20.0318 104.355 24.2025Z" fill="white"/><path d="M52.8496 11.9538H60.2821V15.0709C61.7164 13.0514 64.2374 11.6904 67.3668 11.6904C71.0613 11.6904 74.0169 13.3148 75.6686 16.2563C77.2768 13.666 80.2759 11.6904 83.84 11.6904C89.8381 11.6904 93.7065 15.5538 93.7065 22.1392V36.4513H86.3175V23.1489C86.3175 19.944 84.4485 18.188 81.6667 18.188C78.7981 18.188 77.016 19.944 77.016 23.1489V36.4513H69.627V23.1489C69.627 19.944 67.758 18.188 64.9763 18.188C62.1076 18.188 60.2821 19.944 60.2821 23.1489V36.4513H52.8496V11.9538Z" fill="white"/><path d="M236.725 31.4375C236.725 30.4075 236.936 29.5107 237.359 28.7473C237.782 27.9718 238.366 27.372 239.112 26.9479C239.871 26.5238 240.735 26.3117 241.705 26.3117C242.96 26.3117 243.992 26.6086 244.801 27.2023C245.621 27.7961 246.162 28.6201 246.423 29.6743H244.595C244.421 29.0685 244.079 28.5898 243.57 28.2384C243.072 27.887 242.451 27.7113 241.705 27.7113C240.735 27.7113 239.951 28.0385 239.355 28.6928C238.758 29.335 238.459 30.2499 238.459 31.4375C238.459 32.6371 238.758 33.5641 239.355 34.2184C239.951 34.8728 240.735 35.2 241.705 35.2C242.451 35.2 243.072 35.0303 243.57 34.691C244.067 34.3517 244.409 33.867 244.595 33.2369H246.423C246.15 34.2548 245.602 35.0727 244.782 35.6907C243.961 36.2966 242.935 36.5996 241.705 36.5996C240.735 36.5996 239.871 36.3875 239.112 35.9634C238.366 35.5393 237.782 34.9394 237.359 34.1639C236.936 33.3884 236.725 32.4796 236.725 31.4375Z" fill="white"/><path d="M272.121 26.2935C272.916 26.2935 273.625 26.4571 274.247 26.7843C274.868 27.0993 275.36 27.578 275.72 28.2202C276.081 28.8625 276.261 29.644 276.261 30.565V36.436H274.582V30.8013C274.582 29.8076 274.328 29.0503 273.818 28.5292C273.32 27.996 272.643 27.7295 271.785 27.7295C270.902 27.7295 270.2 28.0082 269.677 28.5656C269.155 29.1109 268.894 29.9046 268.894 30.9467V36.436H267.216V30.8013C267.216 29.8076 266.961 29.0503 266.451 28.5292C265.953 27.996 265.276 27.7295 264.418 27.7295C263.535 27.7295 262.833 28.0082 262.31 28.5656C261.788 29.1109 261.527 29.9046 261.527 30.9467V36.436H259.83V26.4753H261.527V27.9112C261.863 27.3902 262.31 26.9903 262.87 26.7116C263.442 26.4329 264.07 26.2935 264.754 26.2935C265.612 26.2935 266.37 26.4813 267.029 26.857C267.688 27.2326 268.179 27.784 268.502 28.511C268.788 27.8082 269.261 27.2629 269.92 26.8752C270.579 26.4874 271.312 26.2935 272.121 26.2935Z" fill="white"/><path d="M252.871 36.5996C251.913 36.5996 251.043 36.3875 250.26 35.9634C249.489 35.5393 248.88 34.9394 248.432 34.1639C247.997 33.3763 247.779 32.4675 247.779 31.4375C247.779 30.4196 248.003 29.5229 248.451 28.7473C248.911 27.9597 249.532 27.3599 250.316 26.9479C251.099 26.5238 251.976 26.3117 252.945 26.3117C253.915 26.3117 254.792 26.5238 255.575 26.9479C256.358 27.3599 256.974 27.9536 257.421 28.7292C257.882 29.5047 258.112 30.4075 258.112 31.4375C258.112 32.4675 257.875 33.3763 257.403 34.1639C256.943 34.9394 256.315 35.5393 255.519 35.9634C254.723 36.3875 253.841 36.5996 252.871 36.5996ZM252.871 35.1454C253.48 35.1454 254.052 35.0061 254.587 34.7274C255.121 34.4487 255.55 34.0306 255.873 33.4732C256.209 32.9158 256.377 32.2372 256.377 31.4375C256.377 30.6377 256.215 29.9591 255.892 29.4017C255.569 28.8443 255.146 28.4323 254.624 28.1657C254.102 27.887 253.536 27.7476 252.927 27.7476C252.305 27.7476 251.733 27.887 251.211 28.1657C250.701 28.4323 250.291 28.8443 249.98 29.4017C249.669 29.9591 249.514 30.6377 249.514 31.4375C249.514 32.2493 249.663 32.934 249.961 33.4914C250.272 34.0488 250.682 34.4669 251.192 34.7456C251.702 35.0122 252.262 35.1454 252.871 35.1454Z" fill="white"/><path d="M232.606 36.5996C232.111 36.5996 231.701 36.439 231.376 36.1178C231.063 35.7826 230.907 35.3707 230.907 34.8819C230.907 34.3931 231.063 33.9881 231.376 33.6669C231.701 33.3318 232.111 33.1642 232.606 33.1642C233.088 33.1642 233.485 33.3318 233.798 33.6669C234.11 33.9881 234.266 34.3931 234.266 34.8819C234.266 35.3707 234.11 35.7826 233.798 36.1178C233.485 36.439 233.088 36.5996 232.606 36.5996Z" fill="white"/></svg>
-  </div>
+  <div class="logo-container anim-fade" style="--d:.8s"><span class="logo-slot"></span></div>
 </div>
 
-<!-- ════════════════ SLIDE 2 — O DESAFIO ════════════════ -->
-<div class="slide-container tmpl-twocol slide-2" data-slide-index="1">
-  <div style="display:flex;flex-direction:column;gap:var(--space-6)">
-    <h2 style="font-size:var(--text-h2);font-weight:600;line-height:var(--leading-tight)">
-      O question mark<br>de todo AE
-    </h2>
-    <p style="font-size:var(--text-body);color:var(--color-text-secondary);line-height:var(--leading-relaxed)">
-      Vender para uma área e fechar um projeto já é o que o time sabe fazer. A questão é diferente: como crescer o ticket médio e operar em nível enterprise?
-    </p>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+<!-- ═════ SLIDE 2 — TUDO É UMA TAREFA ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="1">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">O modelo mental</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">No fundo,<br>tudo é uma <span class="highlight">tarefa</span></h2>
     <ul class="bullet-list">
-      <li>A monday.com não tem "direito automático" a reuniões com o C-Level — diferente da Salesforce, o cliente muitas vezes nem sabe quem somos</li>
-      <li>Uma abordagem departamental não escala: entra em uma área, fica em uma área</li>
-      <li>O DNA transacional do time precisa mudar para uma postura estratégica de plataforma corporativa</li>
-      <li>C-Level precisa de uma narrativa que conecte com seus problemas reais — não com features</li>
-    </ul>
-  </div>
-</div>
-
-<!-- ════════════════ SLIDE 3 — A NARRATIVA ════════════════ -->
-<div class="slide-container tmpl-quote slide-3" data-slide-index="2">
-  <div class="quote-box">
-    <span class="quote-mark">"</span>
-    <p class="quote-text">
-      Gestão de portfólio é onde o C-Level clica.<br>
-      <span style="color:var(--color-yellow)">Projetos transformacionais, estágios, orçamento e riscos</span> — isso qualquer executivo entende na hora.
-    </p>
-    <div class="attribution">
-      <span class="person-name">Gabriel Dornella</span>
-      <span class="person-title">Referência enterprise · Reuniões com CEO Cielo, Presidente Serasa, JP Morgan</span>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════ SLIDE 4 — O PADRÃO UNIVERSAL ════════════════ -->
-<div class="slide-container tmpl-steps slide-4" data-slide-index="3">
-  <div style="text-align:left">
-    <h2 style="font-size:var(--text-h2);font-weight:600;line-height:var(--leading-tight)">Um padrão, <span class="highlight">dezenas de áreas</span></h2>
-    <p style="font-size:var(--text-body);color:var(--color-text-muted);margin-top:var(--space-3)">Toda área que recebe demandas, prioriza e distribui — esse é o padrão que a monday resolve.</p>
-  </div>
-  <div class="steps-row">
-    <div class="step-card">
-      <div class="step-number">1<span class="dot-purple">.</span></div>
-      <h4 style="font-size:var(--text-h4);font-weight:600;margin:0">Intake</h4>
-      <p class="step-text">A área recebe a demanda via formulário inteligente. Agentes de IA qualificam e priorizam automaticamente no quadro.</p>
-    </div>
-    <div class="step-card">
-      <div class="step-number">2<span class="dot-yellow">.</span></div>
-      <h4 style="font-size:var(--text-h4);font-weight:600;margin:0">Orquestração</h4>
-      <p class="step-text">Distribui tarefas para times, agências e parceiros. Sincroniza dependências. Ninguém fica esperando um e-mail.</p>
-    </div>
-    <div class="step-card">
-      <div class="step-number">3<span class="dot-green">.</span></div>
-      <h4 style="font-size:var(--text-h4);font-weight:600;margin:0">Visibilidade</h4>
-      <p class="step-text">Status em tempo real. Analytics consolidado. O gestor vê onde tudo está — sem precisar perguntar.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════ SLIDE 5 — PADRÃO 1: INTAKE ════════════════ -->
-<div class="slide-container tmpl-content-img slide-5" data-slide-index="4">
-  <div style="display:flex;flex-direction:column;gap:var(--space-5)">
-    <span class="slide-tag">Padrão 1</span>
-    <h2 style="font-size:var(--text-h2);font-weight:600;line-height:var(--leading-tight)">Intake &amp;<br><span class="highlight">Orquestração</span></h2>
-    <ul class="bullet-list">
-      <li>Formulário inteligente entra no quadro, Agentes de IA qualificam sem analista</li>
-      <li>Distribui para Agência, CRM, times internos — tudo conectado</li>
-      <li>Analytics fecha o loop: do formulário ao relatório sem sair da monday</li>
-      <li style="color:var(--color-red);opacity:0.85">Substitui: e-mail, Teams, planilha Excel</li>
+      <li class="anim" style="--d:.3s">Toda área faz tarefas: ligar para o cliente, escrever um briefing, criar a arte, validar um contrato. Somadas, viram um <strong>processo</strong>; encadeadas, um <strong>projeto</strong>.</li>
+      <li class="anim" style="--d:.5s">Vários projetos consolidados viram <strong>portfólio</strong> — e é aí que o executivo enxerga se a execução está alinhada à estratégia.</li>
+      <li class="anim" style="--d:.7s">Gestão de projetos é só a ponta do iceberg. A monday é a plataforma onde se distribui, conecta e acompanha o trabalho de milhares de pessoas.</li>
     </ul>
   </div>
   <div class="diagram-col">
-    <svg viewBox="0 0 480 310" xmlns="http://www.w3.org/2000/svg" style="font-family:'Poppins',sans-serif;width:100%;height:100%">
-      <defs><marker id="a" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#666"/></marker></defs>
-      <!-- Intake doc -->
-      <rect x="10" y="110" width="52" height="66" rx="5" fill="#1a1a2e" stroke="#444" stroke-width="1.5"/>
-      <line x1="20" y1="126" x2="53" y2="126" stroke="#666" stroke-width="1.5"/><line x1="20" y1="135" x2="53" y2="135" stroke="#666" stroke-width="1.5"/><line x1="20" y1="144" x2="53" y2="144" stroke="#666" stroke-width="1.5"/><line x1="20" y1="153" x2="46" y2="153" stroke="#666" stroke-width="1.5"/>
-      <text x="36" y="193" text-anchor="middle" font-size="10" fill="#888">Intake</text>
-      <!-- Arrow -->
-      <line x1="63" y1="143" x2="96" y2="143" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
-      <!-- QUADRO -->
-      <rect x="98" y="104" width="100" height="78" rx="7" fill="#6164ff" stroke="#4545dd" stroke-width="1.5"/>
-      <text x="148" y="130" text-anchor="middle" font-size="18" fill="white">✓</text>
-      <text x="148" y="152" text-anchor="middle" font-size="12" fill="white" font-weight="600">QUADRO</text>
-      <rect x="114" y="188" width="68" height="18" rx="9" fill="#2e2e8a"/>
-      <text x="148" y="200" text-anchor="middle" font-size="9" fill="#c0c0ff">✦ Agentes IA</text>
-      <!-- Arrows to Agência and CRM -->
-      <line x1="199" y1="124" x2="228" y2="116" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
-      <line x1="199" y1="162" x2="228" y2="172" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
-      <!-- Agência -->
-      <rect x="230" y="90" width="100" height="50" rx="6" fill="#1e1e30" stroke="#444" stroke-width="1.5"/>
-      <rect x="241" y="100" width="10" height="10" rx="2" fill="#6164ff" opacity="0.4"/>
-      <text x="290" y="113" text-anchor="middle" font-size="12" fill="#ddd" font-weight="600">Agência</text>
-      <text x="290" y="128" text-anchor="middle" font-size="9" fill="#888">Criação / peças</text>
-      <!-- CRM -->
-      <rect x="230" y="155" width="100" height="50" rx="6" fill="#1e1e30" stroke="#444" stroke-width="1.5"/>
-      <rect x="241" y="165" width="10" height="10" rx="2" fill="#6164ff" opacity="0.4"/>
-      <text x="290" y="178" text-anchor="middle" font-size="12" fill="#ddd" font-weight="600">CRM</text>
-      <text x="290" y="193" text-anchor="middle" font-size="9" fill="#888">Disparo de ações</text>
-      <!-- Bracket -->
-      <line x1="331" y1="115" x2="355" y2="115" stroke="#555" stroke-width="1.5"/>
-      <line x1="331" y1="180" x2="355" y2="180" stroke="#555" stroke-width="1.5"/>
-      <line x1="355" y1="115" x2="355" y2="180" stroke="#555" stroke-width="1.5"/>
-      <line x1="355" y1="148" x2="376" y2="148" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
-      <!-- Analytics -->
-      <rect x="378" y="116" width="94" height="63" rx="7" fill="#0d2b1a" stroke="#00c875" stroke-width="1.5"/>
-      <text x="425" y="143" text-anchor="middle" font-size="12" fill="#00c875" font-weight="600">Analytics</text>
-      <text x="425" y="160" text-anchor="middle" font-size="9" fill="#009955">Monitoramento</text>
-      <!-- Curved feedback arrow -->
-      <path d="M425,115 C425,68 285,58 285,90" stroke="#444" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#a)"/>
-      <!-- Substitutes -->
-      <text x="10" y="268" font-size="9" fill="#e57373" font-weight="600">Substitui:</text>
-      <text x="68" y="268" font-size="9" fill="#e57373">E-mail</text><line x1="68" y1="263" x2="96" y2="263" stroke="#e57373" stroke-width="1"/>
-      <text x="110" y="268" font-size="9" fill="#e57373">Teams</text><line x1="110" y1="263" x2="138" y2="263" stroke="#e57373" stroke-width="1"/>
-      <text x="152" y="268" font-size="9" fill="#e57373">Excel</text><line x1="152" y1="263" x2="177" y2="263" stroke="#e57373" stroke-width="1"/>
+    <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <!-- nested layers: tarefa -> processo -> projeto -> portfólio -->
+      <rect class="gp" style="--d:1.5s" x="20" y="20" width="420" height="280" rx="16" fill="none" stroke="#f4a45a" stroke-width="2"/>
+      <text class="g" style="--d:1.7s" x="40" y="46" font-size="13" fill="#f4a45a" font-weight="600">Portfólio</text>
+      <rect class="gp" style="--d:1.1s" x="52" y="60" width="356" height="216" rx="13" fill="none" stroke="#f5cc6e" stroke-width="2"/>
+      <text class="g" style="--d:1.3s" x="70" y="84" font-size="12" fill="#f5cc6e" font-weight="600">Projeto</text>
+      <rect class="gp" style="--d:.75s" x="84" y="98" width="292" height="150" rx="11" fill="none" stroke="#8A99FF" stroke-width="2"/>
+      <text class="g" style="--d:.95s" x="102" y="122" font-size="12" fill="#8A99FF" font-weight="600">Processo</text>
+      <!-- tarefas -->
+      <g class="gp" style="--d:.35s">
+        <rect x="116" y="140" width="228" height="26" rx="6" fill="#6164ff"/>
+        <circle cx="132" cy="153" r="6" fill="#fff" opacity=".9"/>
+        <rect x="146" y="149" width="120" height="8" rx="4" fill="#fff" opacity=".7"/>
+        <rect x="300" y="147" width="30" height="12" rx="6" fill="#00c875"/>
+      </g>
+      <g class="gp" style="--d:.5s">
+        <rect x="116" y="174" width="228" height="26" rx="6" fill="#2D3035"/>
+        <circle cx="132" cy="187" r="6" fill="#8A99FF"/>
+        <rect x="146" y="183" width="150" height="8" rx="4" fill="#c3ced8" opacity=".6"/>
+        <rect x="300" y="181" width="30" height="12" rx="6" fill="#ffcb00"/>
+      </g>
+      <g class="gp" style="--d:.62s">
+        <rect x="116" y="208" width="228" height="26" rx="6" fill="#2D3035"/>
+        <circle cx="132" cy="221" r="6" fill="#ff3d57"/>
+        <rect x="146" y="217" width="96" height="8" rx="4" fill="#c3ced8" opacity=".6"/>
+        <rect x="300" y="215" width="30" height="12" rx="6" fill="#ff3d57"/>
+      </g>
+      <text class="g" style="--d:.2s" x="230" y="132" text-anchor="middle" font-size="11" fill="#a0a0a0">tarefas</text>
     </svg>
   </div>
 </div>
 
-<!-- ════════════════ SLIDE 6 — ÁREAS-ALVO ════════════════ -->
-<div class="slide-container tmpl-features slide-6" data-slide-index="5">
-  <div style="display:flex;flex-direction:column;gap:var(--space-5)">
-    <h2 style="font-size:var(--text-h2);font-weight:600;line-height:var(--leading-tight)">Onde esse<br>padrão vive</h2>
-    <p style="font-size:var(--text-body-sm);color:var(--color-text-muted);line-height:var(--leading-normal)">Áreas com budget próprio, autonomia para comprar e fluxo de intake claro.</p>
+<!-- ═════ SLIDE 3 — CREDENCIAIS ═════ -->
+<div class="slide-container tmpl-stats" data-slide-index="2">
+  <div style="text-align:left">
+    <span class="slide-tag anim" style="--d:.05s">Uma década de dados</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Não é IA <span class="highlight">por cima</span> do processo —<br>é IA como <span class="highlight">parte</span> do processo</h2>
+    <p class="anim" style="--d:.35s;font-size:var(--text-body);color:var(--color-text-muted);margin-top:var(--space-3)">Mais de 10 anos redefinindo como os times trabalham. Essa base de comportamento é o que sustenta a inteligência de hoje.</p>
+  </div>
+  <div class="metric-row">
+    <div class="metric anim-pop" style="--d:.5s"><div class="m-num text-purple">250 mil</div><div class="m-lbl">clientes no mundo</div></div>
+    <div class="metric anim-pop" style="--d:.62s"><div class="m-num text-yellow">10 mil+</div><div class="m-lbl">clientes no Brasil</div></div>
+    <div class="metric anim-pop" style="--d:.74s"><div class="m-num text-green">3</div><div class="m-lbl">categorias líder no Gartner 2025 — Projetos, Trabalho Colaborativo e Marketing</div></div>
+    <div class="metric anim-pop" style="--d:.86s"><div class="m-num">AI Work OS</div><div class="m-lbl">PicPay · RaiaDrogasil · Globoplay · BTG · JP Morgan</div></div>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 4 — VASO CONECTOR / TIMES CONECTADOS ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="3">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">O vaso conector</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Onde a <span class="highlight">estratégia</span><br>encontra a execução</h2>
+    <ul class="bullet-list">
+      <li class="anim" style="--d:.3s">Uma campanha nova depende de briefing, arte, contrato de fornecedor, jurídico e finanças — pequenas tarefas espalhadas por várias áreas.</li>
+      <li class="anim" style="--d:.5s">Hoje isso vive em e-mail, Slack, Teams e WhatsApp. Não existe um sistema que conecte as áreas de ponta a ponta.</li>
+      <li class="anim" style="--d:.7s">Ampliar o contrato é mostrar ao cliente que a monday conecta a empresa inteira — não fica isolada em um caso de uso.</li>
+    </ul>
+  </div>
+  <div class="diagram-col">
+    <svg viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <defs><marker id="m1" markerWidth="7" markerHeight="5" refX="5.5" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#6164ff"/></marker></defs>
+      <!-- center: Metas e estratégia -->
+      <g class="gp" style="--d:.2s">
+        <circle cx="220" cy="170" r="46" fill="#6164ff"/>
+        <text x="220" y="165" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">Metas &amp;</text>
+        <text x="220" y="181" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">estratégia</text>
+      </g>
+      <!-- spokes -->
+      <g stroke="#6164ff" stroke-width="1.6" opacity=".55">
+        <line class="draw" style="--d:.5s;--len:150" x1="220" y1="170" x2="70" y2="60" marker-end="url(#m1)"/>
+        <line class="draw" style="--d:.6s;--len:150" x1="220" y1="170" x2="220" y2="40" marker-end="url(#m1)"/>
+        <line class="draw" style="--d:.7s;--len:150" x1="220" y1="170" x2="370" y2="60" marker-end="url(#m1)"/>
+        <line class="draw" style="--d:.8s;--len:150" x1="220" y1="170" x2="40" y2="170" marker-end="url(#m1)"/>
+        <line class="draw" style="--d:.9s;--len:150" x1="220" y1="170" x2="400" y2="170" marker-end="url(#m1)"/>
+        <line class="draw" style="--d:1s;--len:150" x1="220" y1="170" x2="70" y2="285" marker-end="url(#m1)"/>
+        <line class="draw" style="--d:1.1s;--len:150" x1="220" y1="170" x2="220" y2="305" marker-end="url(#m1)"/>
+        <line class="draw" style="--d:1.2s;--len:150" x1="220" y1="170" x2="370" y2="285" marker-end="url(#m1)"/>
+      </g>
+      <!-- nodes -->
+      <g font-size="11" fill="#ddd" font-weight="600" text-anchor="middle">
+        <g class="gp" style="--d:.9s"><rect x="26" y="44" width="88" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="70" y="63">Marketing</text></g>
+        <g class="gp" style="--d:1s"><rect x="180" y="24" width="80" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="220" y="43">Produto</text></g>
+        <g class="gp" style="--d:1.1s"><rect x="326" y="44" width="80" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="366" y="63">Vendas</text></g>
+        <g class="gp" style="--d:1.2s"><rect x="4" y="155" width="72" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="40" y="174">TI</text></g>
+        <g class="gp" style="--d:1.3s"><rect x="360" y="155" width="80" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="400" y="174">Jurídico</text></g>
+        <g class="gp" style="--d:1.4s"><rect x="18" y="270" width="104" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="70" y="289">Suprimentos</text></g>
+        <g class="gp" style="--d:1.5s"><rect x="178" y="290" width="84" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="220" y="309">Finanças</text></g>
+        <g class="gp" style="--d:1.6s"><rect x="330" y="270" width="76" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="368" y="289">RH</text></g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 5 — VISIBILIDADE TOTAL ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="4">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">Visão de alto nível</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Visibilidade total<br>do trabalho da <span class="highlight">organização</span></h2>
+    <ul class="bullet-list">
+      <li class="anim" style="--d:.3s">Alto nível em todas as equipes e departamentos, com dados em tempo real.</li>
+      <li class="anim" style="--d:.5s">Insights para otimizar a estratégia e relatórios prontos para os stakeholders.</li>
+      <li class="anim" style="--d:.7s">O diretor não precisa conhecer cada quadro — ele entra na reunião e é atualizado. A monday é a torre de controle.</li>
+    </ul>
+  </div>
+  <div class="diagram-col">
+    <svg viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <!-- exec dashboard hub -->
+      <g class="gp" style="--d:.2s">
+        <rect x="150" y="130" width="140" height="70" rx="12" fill="#0d2b1a" stroke="#00c875" stroke-width="2"/>
+        <text x="220" y="160" text-anchor="middle" font-size="13" fill="#00c875" font-weight="600">Exec View</text>
+        <text x="220" y="180" text-anchor="middle" font-size="10" fill="#009955">tempo real</text>
+      </g>
+      <!-- mini spark bars inside -->
+      <g class="g" style="--d:.9s"><rect x="168" y="182" width="8" height="10" fill="#00c875"/><rect x="180" y="176" width="8" height="16" fill="#00c875"/><rect x="192" y="185" width="8" height="7" fill="#00c875"/></g>
+      <g stroke="#3a3a55" stroke-width="1.4">
+        <line class="draw" style="--d:.5s;--len:130" x1="150" y1="140" x2="70" y2="60"/>
+        <line class="draw" style="--d:.6s;--len:130" x1="150" y1="165" x2="60" y2="165"/>
+        <line class="draw" style="--d:.7s;--len:130" x1="150" y1="190" x2="70" y2="270"/>
+        <line class="draw" style="--d:.8s;--len:130" x1="290" y1="140" x2="370" y2="60"/>
+        <line class="draw" style="--d:.9s;--len:130" x1="290" y1="165" x2="380" y2="165"/>
+        <line class="draw" style="--d:1s;--len:130" x1="290" y1="190" x2="370" y2="270"/>
+      </g>
+      <g font-size="10" fill="#c3ced8" text-anchor="middle">
+        <g class="gp" style="--d:1s"><rect x="20" y="44" width="92" height="30" rx="7" fill="#232427" stroke="#3a3a55"/><text x="66" y="63">OKRs</text></g>
+        <g class="gp" style="--d:1.1s"><rect x="8" y="150" width="92" height="30" rx="7" fill="#232427" stroke="#3a3a55"/><text x="54" y="169">Projetos</text></g>
+        <g class="gp" style="--d:1.2s"><rect x="20" y="254" width="92" height="30" rx="7" fill="#232427" stroke="#3a3a55"/><text x="66" y="273">Compras</text></g>
+        <g class="gp" style="--d:1.3s"><rect x="328" y="44" width="98" height="30" rx="7" fill="#232427" stroke="#3a3a55"/><text x="377" y="63">Sprints</text></g>
+        <g class="gp" style="--d:1.4s"><rect x="340" y="150" width="98" height="30" rx="7" fill="#232427" stroke="#3a3a55"/><text x="389" y="169">Oportunidades</text></g>
+        <g class="gp" style="--d:1.5s"><rect x="328" y="254" width="98" height="30" rx="7" fill="#232427" stroke="#3a3a55"/><text x="377" y="273">Roadmap</text></g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 6 — O PADRÃO UNIVERSAL (6 ETAPAS) ═════ -->
+<div class="slide-container tmpl-full" data-slide-index="5">
+  <div style="text-align:left">
+    <span class="slide-tag anim" style="--d:.05s">O padrão que funciona para qualquer área</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Um padrão, <span class="highlight">dezenas de áreas</span></h2>
+    <p class="anim" style="--d:.3s;font-size:var(--text-body);color:var(--color-text-muted);margin-top:var(--space-2)">Sempre que uma área recebe demandas, prioriza, distribui, executa e acompanha — a monday encaixa.</p>
+  </div>
+  <div class="diagram-wide">
+    <svg viewBox="0 0 1100 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:34vmin">
+      <defs><marker id="fl" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#6164ff"/></marker></defs>
+      <!-- 6 stages -->
+      <g font-family="Poppins">
+        <!-- stage template repeated -->
+        <g class="gp" style="--d:.35s"><rect x="10" y="50" width="150" height="110" rx="14" fill="#232427" stroke="#6164ff" stroke-width="1.6"/><circle cx="42" cy="82" r="15" fill="#6164ff"/><text x="42" y="87" text-anchor="middle" font-size="15" fill="#fff" font-weight="600">1</text><text x="78" y="87" font-size="14" fill="#fff" font-weight="600">Entrada</text><text x="30" y="118" font-size="10" fill="#a0a0a0">Captura central</text><text x="30" y="134" font-size="10" fill="#a0a0a0">via formulários</text></g>
+        <line class="draw" style="--d:.55s;--len:30" x1="164" y1="105" x2="196" y2="105" stroke="#6164ff" stroke-width="2" marker-end="url(#fl)"/>
+        <g class="gp" style="--d:.6s"><rect x="200" y="50" width="150" height="110" rx="14" fill="#232427" stroke="#8A99FF" stroke-width="1.6"/><circle cx="232" cy="82" r="15" fill="#8A99FF"/><text x="232" y="87" text-anchor="middle" font-size="15" fill="#111" font-weight="600">2</text><text x="268" y="87" font-size="14" fill="#fff" font-weight="600">Revisão</text><text x="220" y="118" font-size="10" fill="#a0a0a0">Triagem e</text><text x="220" y="134" font-size="10" fill="#a0a0a0">aprovação</text></g>
+        <line class="draw" style="--d:.8s;--len:30" x1="354" y1="105" x2="386" y2="105" stroke="#6164ff" stroke-width="2" marker-end="url(#fl)"/>
+        <g class="gp" style="--d:.85s"><rect x="390" y="50" width="150" height="110" rx="14" fill="#232427" stroke="#ffcb00" stroke-width="1.6"/><circle cx="422" cy="82" r="15" fill="#ffcb00"/><text x="422" y="87" text-anchor="middle" font-size="15" fill="#111" font-weight="600">3</text><text x="458" y="87" font-size="13" fill="#fff" font-weight="600">Distribuição</text><text x="410" y="118" font-size="10" fill="#a0a0a0">Responsáveis</text><text x="410" y="134" font-size="10" fill="#a0a0a0">e prazos</text></g>
+        <line class="draw" style="--d:1.05s;--len:30" x1="544" y1="105" x2="576" y2="105" stroke="#6164ff" stroke-width="2" marker-end="url(#fl)"/>
+        <g class="gp" style="--d:1.1s"><rect x="580" y="50" width="150" height="110" rx="14" fill="#232427" stroke="#ffcb00" stroke-width="1.6"/><circle cx="612" cy="82" r="15" fill="#ffcb00"/><text x="612" y="87" text-anchor="middle" font-size="15" fill="#111" font-weight="600">4</text><text x="648" y="87" font-size="14" fill="#fff" font-weight="600">Execução</text><text x="600" y="118" font-size="10" fill="#a0a0a0">Status em</text><text x="600" y="134" font-size="10" fill="#a0a0a0">tempo real</text></g>
+        <line class="draw" style="--d:1.3s;--len:30" x1="734" y1="105" x2="766" y2="105" stroke="#6164ff" stroke-width="2" marker-end="url(#fl)"/>
+        <g class="gp" style="--d:1.35s"><rect x="770" y="50" width="150" height="110" rx="14" fill="#232427" stroke="#00c875" stroke-width="1.6"/><circle cx="802" cy="82" r="15" fill="#00c875"/><text x="802" y="87" text-anchor="middle" font-size="15" fill="#111" font-weight="600">5</text><text x="838" y="87" font-size="13" fill="#fff" font-weight="600">Conclusão</text><text x="790" y="118" font-size="10" fill="#a0a0a0">Entrega +</text><text x="790" y="134" font-size="10" fill="#a0a0a0">notificações</text></g>
+        <line class="draw" style="--d:1.55s;--len:30" x1="924" y1="105" x2="956" y2="105" stroke="#6164ff" stroke-width="2" marker-end="url(#fl)"/>
+        <g class="gp" style="--d:1.6s"><rect x="960" y="50" width="132" height="110" rx="14" fill="#0d2b1a" stroke="#00c875" stroke-width="1.6"/><circle cx="992" cy="82" r="15" fill="#00c875"/><text x="992" y="87" text-anchor="middle" font-size="15" fill="#111" font-weight="600">6</text><text x="1020" y="87" font-size="13" fill="#00c875" font-weight="600">Análises</text><text x="978" y="118" font-size="10" fill="#a0a0a0">Dashboards</text><text x="978" y="134" font-size="10" fill="#a0a0a0">e KPIs</text></g>
+      </g>
+      <!-- feedback loop -->
+      <path class="draw" style="--d:1.9s;--len:1200" d="M1026,160 C1026,195 85,195 85,160" fill="none" stroke="#3a3a55" stroke-width="1.5" stroke-dasharray="6,4"/>
+    </svg>
+  </div>
+  <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center">
+    <span class="chip anim" style="--d:1.7s"><span class="cd" style="background:var(--color-purple)"></span>Marketing</span>
+    <span class="chip anim" style="--d:1.78s"><span class="cd" style="background:var(--color-purple)"></span>Pré-vendas</span>
+    <span class="chip anim" style="--d:1.86s"><span class="cd" style="background:var(--color-purple)"></span>PMO / Projetos</span>
+    <span class="chip anim" style="--d:1.94s"><span class="cd" style="background:var(--color-purple)"></span>Onboarding</span>
+    <span class="chip anim" style="--d:2.02s"><span class="cd" style="background:var(--color-purple)"></span>Contas a receber</span>
+    <span class="chip anim" style="--d:2.1s"><span class="cd" style="background:var(--color-purple)"></span>Área gráfica (Record)</span>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 7 — ONDE ESSE PADRÃO VIVE ═════ -->
+<div class="slide-container tmpl-features" data-slide-index="6">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <h2 class="anim" style="--d:.1s;font-size:var(--text-h2);font-weight:600">Onde esse<br>padrão vive</h2>
+    <p class="anim" style="--d:.3s;font-size:var(--text-body-sm);color:var(--color-text-muted)">Áreas com <strong>budget próprio</strong>, autonomia para comprar e um fluxo de intake claro. E que precisam de volume ou complexidade para justificar.</p>
   </div>
   <div class="feature-grid">
-    <div class="feature-card">
-      <span class="fc-tag">Marketing</span>
-      <h4>Gestão de campanhas</h4>
-      <p>PicPay, BTG, C6 — mais de 2.000 demandas/mês. Da briefing até o disparo no CRM, tudo orquestrado na monday.</p>
-    </div>
-    <div class="feature-card">
-      <span class="fc-tag">Compliance</span>
-      <h4>Não conformidades</h4>
-      <p>Empresas reguladas gerenciam apontamentos de auditoria com prazo e multa. Área independente, com budget e urgência real.</p>
-    </div>
-    <div class="feature-card">
-      <span class="fc-tag">Jurídico</span>
-      <h4>Triagem de processos</h4>
-      <p>Recebe processos, decide entre interno ou escritório terceiro, acompanha andamento. Hoje tudo numa planilha.</p>
-    </div>
-    <div class="feature-card">
-      <span class="fc-tag">Shared Service / TI</span>
-      <h4>monday Service</h4>
-      <p>Tickets com SLA, knowledge base e subchamados. Mais leve e rápido que Salesforce ou ServiceNow. Implementação em dias.</p>
-    </div>
+    <div class="feature-card anim" style="--d:.45s"><span class="fc-tag">Marketing</span><h4>Gestão de campanhas</h4><p>PicPay, BTG, C6 — até 2.000 demandas/mês. Do briefing ao disparo no CRM, orquestrado na monday. Tem verba e escolhe onde gastar.</p></div>
+    <div class="feature-card anim" style="--d:.6s"><span class="fc-tag">Compliance</span><h4>Não conformidades</h4><p>Empresas reguladas gerenciam apontamentos de auditoria com prazo e multa. Área independente, com urgência real.</p></div>
+    <div class="feature-card anim" style="--d:.75s"><span class="fc-tag">Jurídico</span><h4>Triagem de processos</h4><p>Recebe processos, decide entre interno ou escritório terceiro, acompanha andamento. Hoje tudo numa planilha.</p></div>
+    <div class="feature-card anim" style="--d:.9s"><span class="fc-tag">Shared Service / TI</span><h4>monday Service</h4><p>Tickets com SLA, base de conhecimento e subchamados. Mais leve que ServiceNow. Implementação em dias.</p></div>
   </div>
 </div>
 
-<!-- ════════════════ SLIDE 7 — PADRÃO 2: PORTFÓLIO ════════════════ -->
-<div class="slide-container tmpl-content-img slide-7" data-slide-index="6">
-  <div style="display:flex;flex-direction:column;gap:var(--space-5)">
-    <span class="slide-tag">Padrão 2</span>
-    <h2 style="font-size:var(--text-h2);font-weight:600;line-height:var(--leading-tight)">Portfólio de<br><span class="highlight">Projetos</span></h2>
-    <ul class="bullet-list">
-      <li>Formulário de abertura → comitê de aprovação → projeto com template de fases, custos e KPIs</li>
-      <li>Vários projetos viram portfólio com semáforos para o C-Level acompanhar</li>
-      <li>Concorrentes são fortes no projeto individual — a monday é forte no portfólio</li>
-      <li>Conecta com Jira, SAP ou qualquer sistema onde os projetos já vivem</li>
-    </ul>
+<!-- ═════ SLIDE 8 — MARKETING: O FLUXO COMPLETO ═════ -->
+<div class="slide-container tmpl-full" data-slide-index="7">
+  <div style="text-align:left">
+    <span class="slide-tag anim" style="--d:.05s">Deep dive · Marketing</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Da demanda ao disparo — <span class="highlight">sem sair da monday</span></h2>
+    <p class="anim" style="--d:.3s;font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Várias áreas pedem campanhas. Uma entrada padronizada, um agente de IA que qualifica, aprovação formal e automações que montam o projeto. Salesforce e HubSpot só entram do disparo pra frente.</p>
   </div>
-  <div class="diagram-col">
-    <svg viewBox="0 0 480 310" xmlns="http://www.w3.org/2000/svg" style="font-family:'Poppins',sans-serif;width:100%;height:100%">
-      <defs><marker id="b" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#666"/></marker></defs>
-      <!-- Form -->
-      <rect x="8" y="96" width="52" height="66" rx="5" fill="#1a1a2e" stroke="#e8a5e0" stroke-width="1.5"/>
-      <line x1="18" y1="112" x2="51" y2="112" stroke="#d4906a" stroke-width="1.5"/><line x1="18" y1="121" x2="51" y2="121" stroke="#d4906a" stroke-width="1.5"/><line x1="18" y1="130" x2="44" y2="130" stroke="#d4906a" stroke-width="1.5"/>
-      <text x="34" y="178" text-anchor="middle" font-size="10" fill="#888">Form</text>
-      <!-- Arrow -->
-      <line x1="61" y1="129" x2="90" y2="129" stroke="#666" stroke-width="1.5" marker-end="url(#b)"/>
-      <!-- COMITÊ -->
-      <rect x="92" y="108" width="84" height="42" rx="6" fill="#2a1a2e" stroke="#e8a5e0" stroke-width="1.5"/>
-      <text x="134" y="127" text-anchor="middle" font-size="11" fill="#d0a0d0" font-weight="600">Comitê</text>
-      <text x="134" y="142" text-anchor="middle" font-size="9" fill="#888">Aprovação</text>
-      <!-- Arrow -->
-      <line x1="177" y1="129" x2="204" y2="129" stroke="#666" stroke-width="1.5" marker-end="url(#b)"/>
-      <!-- PROJETO double border -->
-      <rect x="206" y="103" width="90" height="52" rx="6" fill="#1e1a0e" stroke="#f5cc6e" stroke-width="3"/>
-      <rect x="211" y="108" width="80" height="42" rx="4" fill="none" stroke="#f0c040" stroke-width="1"/>
-      <text x="251" y="128" text-anchor="middle" font-size="11" fill="#f5cc6e" font-weight="600">Projeto</text>
-      <text x="251" y="144" text-anchor="middle" font-size="9" fill="#aa8800">Fases · KPIs</text>
-      <!-- Arrow -->
-      <line x1="297" y1="129" x2="320" y2="129" stroke="#666" stroke-width="1.5" marker-end="url(#b)"/>
-      <!-- PORTFÓLIO rings -->
-      <ellipse cx="378" cy="129" rx="64" ry="40" fill="none" stroke="#f4a45a" stroke-width="0.7" opacity="0.4"/>
-      <ellipse cx="378" cy="129" rx="58" ry="35" fill="none" stroke="#f4a45a" stroke-width="1" opacity="0.65"/>
-      <ellipse cx="378" cy="129" rx="52" ry="30" fill="none" stroke="#f4a45a" stroke-width="1.5"/>
-      <rect x="350" y="114" width="56" height="30" rx="5" fill="#1e150a" stroke="#f4a45a" stroke-width="1.5"/>
-      <text x="378" y="129" text-anchor="middle" font-size="10" fill="#f4a45a" font-weight="600">Portfólio</text>
-      <text x="378" y="141" text-anchor="middle" font-size="8" fill="#cc7722">Exec. view</text>
-      <!-- Health checks -->
-      <text x="445" y="112" font-size="9" fill="#00c875" font-weight="600">✓ Escopo</text>
-      <text x="445" y="126" font-size="9" fill="#00c875" font-weight="600">✓ Orçamento</text>
-      <text x="445" y="140" font-size="9" fill="#00c875" font-weight="600">✓ Engaj.</text>
-      <text x="445" y="154" font-size="9" fill="#00c875" font-weight="600">✓ Fornec.</text>
-      <!-- Tree to boards -->
-      <line x1="378" y1="160" x2="378" y2="178" stroke="#555" stroke-width="1.3"/>
-      <line x1="210" y1="178" x2="468" y2="178" stroke="#555" stroke-width="1.3"/>
-      <!-- 7 mini boards -->
-      <line x1="230" y1="178" x2="230" y2="192" stroke="#555" stroke-width="1.2"/><rect x="208" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55" stroke-width="1.2"/><text x="230" y="213" text-anchor="middle" font-size="7.5" fill="#888">PMO</text>
-      <line x1="278" y1="178" x2="278" y2="192" stroke="#555" stroke-width="1.2"/><rect x="256" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55" stroke-width="1.2"/><text x="278" y="208" text-anchor="middle" font-size="7" fill="#888">TI /</text><text x="278" y="218" text-anchor="middle" font-size="7" fill="#888">Infra</text>
-      <line x1="326" y1="178" x2="326" y2="192" stroke="#555" stroke-width="1.2"/><rect x="304" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55" stroke-width="1.2"/><text x="326" y="213" text-anchor="middle" font-size="7.5" fill="#888">CAPEX</text>
-      <line x1="378" y1="178" x2="378" y2="192" stroke="#555" stroke-width="1.2"/><rect x="356" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55" stroke-width="1.2"/><text x="378" y="213" text-anchor="middle" font-size="7.5" fill="#888">Jurídico</text>
-      <line x1="426" y1="178" x2="426" y2="192" stroke="#555" stroke-width="1.2"/><rect x="404" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55" stroke-width="1.2"/><text x="426" y="208" text-anchor="middle" font-size="7" fill="#888">Shared</text><text x="426" y="218" text-anchor="middle" font-size="7" fill="#888">Serv.</text>
-      <line x1="462" y1="178" x2="462" y2="192" stroke="#555" stroke-width="1.2"/><rect x="440" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55" stroke-width="1.2"/><text x="462" y="213" text-anchor="middle" font-size="7.5" fill="#888">Outras</text>
+  <div class="diagram-wide">
+    <svg viewBox="0 0 1120 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:36vmin">
+      <defs><marker id="mk" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#6164ff"/></marker></defs>
+      <!-- Form intake -->
+      <g class="gp" style="--d:.3s">
+        <rect x="10" y="70" width="120" height="110" rx="12" fill="#1a1a2e" stroke="#6164ff" stroke-width="1.6"/>
+        <rect x="30" y="92" width="80" height="7" rx="3.5" fill="#8A99FF"/><rect x="30" y="108" width="80" height="7" rx="3.5" fill="#555"/><rect x="30" y="124" width="80" height="7" rx="3.5" fill="#555"/><rect x="30" y="140" width="50" height="7" rx="3.5" fill="#555"/>
+        <text x="70" y="170" text-anchor="middle" font-size="11" fill="#c3ced8" font-weight="600">Formulário</text>
+      </g>
+      <text class="g" style="--d:.4s" x="70" y="52" text-anchor="middle" font-size="9" fill="#a0a0a0">várias áreas pedem</text>
+      <line class="draw" style="--d:.55s;--len:34" x1="132" y1="125" x2="168" y2="125" stroke="#6164ff" stroke-width="2" marker-end="url(#mk)"/>
+      <!-- Funil de triagem -->
+      <g class="gp" style="--d:.62s">
+        <rect x="172" y="70" width="130" height="110" rx="12" fill="#232427" stroke="#3a3a55" stroke-width="1.4"/>
+        <text x="237" y="60" text-anchor="middle" font-size="10" fill="#a0a0a0">funil de triagem</text>
+        <rect x="188" y="86" width="98" height="16" rx="4" fill="#6164ff" opacity=".85"/><text x="237" y="98" text-anchor="middle" font-size="8.5" fill="#fff">Nova</text>
+        <rect x="188" y="106" width="98" height="16" rx="4" fill="#ffcb00" opacity=".85"/><text x="237" y="118" text-anchor="middle" font-size="8.5" fill="#111">Falta info</text>
+        <rect x="188" y="126" width="98" height="16" rx="4" fill="#8A99FF" opacity=".85"/><text x="237" y="138" text-anchor="middle" font-size="8.5" fill="#111">P/ aprovar</text>
+        <rect x="188" y="146" width="98" height="16" rx="4" fill="#00c875" opacity=".85"/><text x="237" y="158" text-anchor="middle" font-size="8.5" fill="#111">Aprovada</text>
+      </g>
+      <line class="draw" style="--d:.85s;--len:34" x1="304" y1="125" x2="340" y2="125" stroke="#6164ff" stroke-width="2" marker-end="url(#mk)"/>
+      <!-- Bianca IA -->
+      <g class="gp" style="--d:.92s">
+        <rect x="344" y="66" width="140" height="118" rx="12" fill="#2e1a3a" stroke="#c07be8" stroke-width="1.8"/>
+        <text x="414" y="90" text-anchor="middle" font-size="12" fill="#e0a5ff" font-weight="600">✦ Bianca (IA)</text>
+        <text x="414" y="110" text-anchor="middle" font-size="9" fill="#c9a0dd">qualifica o briefing</text>
+        <text x="414" y="126" text-anchor="middle" font-size="9" fill="#c9a0dd">aponta lacunas</text>
+        <text x="414" y="142" text-anchor="middle" font-size="9" fill="#c9a0dd">score 0–10 · risco</text>
+        <rect x="360" y="152" width="108" height="20" rx="5" fill="#3a2a4a"/><text x="414" y="166" text-anchor="middle" font-size="9" fill="#e0a5ff">escreve o briefing</text>
+      </g>
+      <line class="draw" style="--d:1.15s;--len:34" x1="486" y1="125" x2="522" y2="125" stroke="#6164ff" stroke-width="2" marker-end="url(#mk)"/>
+      <!-- Aprovação comitê -->
+      <g class="gp" style="--d:1.22s">
+        <rect x="526" y="76" width="118" height="98" rx="12" fill="#232427" stroke="#ffcb00" stroke-width="1.6"/>
+        <text x="585" y="104" text-anchor="middle" font-size="11" fill="#ffcb00" font-weight="600">Comitê</text>
+        <text x="585" y="124" text-anchor="middle" font-size="9" fill="#a0a0a0">Marketing +</text>
+        <text x="585" y="138" text-anchor="middle" font-size="9" fill="#a0a0a0">Finanças</text>
+        <text x="585" y="158" text-anchor="middle" font-size="9" fill="#00c875">✓ aprovado</text>
+      </g>
+      <line class="draw" style="--d:1.45s;--len:34" x1="646" y1="125" x2="682" y2="125" stroke="#6164ff" stroke-width="2" marker-end="url(#mk)"/>
+      <!-- Automação monta projeto -->
+      <g class="gp" style="--d:1.52s">
+        <rect x="686" y="66" width="150" height="118" rx="12" fill="#0d2b1a" stroke="#00c875" stroke-width="1.6"/>
+        <text x="761" y="90" text-anchor="middle" font-size="11" fill="#00c875" font-weight="600">Automação</text>
+        <text x="761" y="108" text-anchor="middle" font-size="9" fill="#8fd9b6">monta o quadro</text>
+        <text x="761" y="122" text-anchor="middle" font-size="9" fill="#8fd9b6">do projeto</text>
+        <text x="761" y="140" text-anchor="middle" font-size="9" fill="#c9a0dd">✦ Gabi (IA) cria</text>
+        <text x="761" y="154" text-anchor="middle" font-size="9" fill="#c9a0dd">e distribui tarefas</text>
+        <text x="761" y="172" text-anchor="middle" font-size="8.5" fill="#a0a0a0">notifica o time</text>
+      </g>
+      <line class="draw" style="--d:1.75s;--len:34" x1="838" y1="125" x2="874" y2="125" stroke="#6164ff" stroke-width="2" marker-end="url(#mk)"/>
+      <!-- Torre de controle / disparo -->
+      <g class="gp" style="--d:1.82s">
+        <rect x="878" y="70" width="232" height="110" rx="12" fill="#232427" stroke="#6164ff" stroke-width="1.6"/>
+        <text x="994" y="92" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">Torre de controle</text>
+        <!-- gantt-ish bars -->
+        <rect x="898" y="104" width="60" height="9" rx="4" fill="#6164ff"/><rect x="898" y="118" width="90" height="9" rx="4" fill="#8A99FF"/><rect x="898" y="132" width="46" height="9" rx="4" fill="#ffcb00"/>
+        <rect x="1000" y="104" width="94" height="46" rx="6" fill="#1a1a2e" stroke="#00c875"/><text x="1047" y="122" text-anchor="middle" font-size="8.5" fill="#00c875">disparo · SMS</text><text x="1047" y="136" text-anchor="middle" font-size="8.5" fill="#00c875">cliques · conv.</text>
+        <text x="994" y="170" text-anchor="middle" font-size="8.5" fill="#a0a0a0">execução → performance</text>
+      </g>
+      <!-- handoff systems -->
+      <g class="g" style="--d:2.1s">
+        <text x="994" y="206" text-anchor="middle" font-size="9" fill="#ff8a95">Salesforce · HubSpot · Adobe entram só do disparo pra frente</text>
+      </g>
     </svg>
   </div>
 </div>
 
-<!-- ════════════════ SLIDE 8 — O QUE O C-LEVEL VÊ ════════════════ -->
-<div class="slide-container tmpl-stats slide-8" data-slide-index="7">
+<!-- ═════ SLIDE 9 — ANATOMIA DE UM AGENTE (BIANCA) ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="8">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">Como se cria um agente</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">O agente é um<br><span class="highlight">processo cognitivo</span></h2>
+    <ul class="bullet-list">
+      <li class="anim" style="--d:.3s">Não é "se maior que 5, aprove". É toda a análise que eu treinaria numa analista: estratégia, guidelines, dados e critérios.</li>
+      <li class="anim" style="--d:.5s">Feito para a pessoa de negócio criar: missão, fontes de dados, gatilho, conteúdo obrigatório, regras de decisão e guardrails.</li>
+      <li class="anim" style="--d:.7s">Com ferramentas (busca na web, acesso ao quadro) e o mais importante: <strong>autonomia</strong> — do "só sinaliza" ao "aprova sozinha".</li>
+    </ul>
+  </div>
+  <div class="diagram-col">
+    <svg viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <!-- central agent -->
+      <g class="gp" style="--d:.25s">
+        <circle cx="220" cy="170" r="52" fill="#2e1a3a" stroke="#c07be8" stroke-width="2"/>
+        <text x="220" y="164" text-anchor="middle" font-size="14" fill="#e0a5ff" font-weight="600">✦ Bianca</text>
+        <text x="220" y="184" text-anchor="middle" font-size="10" fill="#c9a0dd">agente de IA</text>
+      </g>
+      <!-- 6 satellites -->
+      <g stroke="#c07be8" stroke-width="1.3" opacity=".5">
+        <line class="draw" style="--d:.5s;--len:120" x1="220" y1="170" x2="90" y2="70"/>
+        <line class="draw" style="--d:.6s;--len:120" x1="220" y1="170" x2="220" y2="40"/>
+        <line class="draw" style="--d:.7s;--len:120" x1="220" y1="170" x2="350" y2="70"/>
+        <line class="draw" style="--d:.8s;--len:120" x1="220" y1="170" x2="90" y2="270"/>
+        <line class="draw" style="--d:.9s;--len:120" x1="220" y1="170" x2="220" y2="300"/>
+        <line class="draw" style="--d:1s;--len:120" x1="220" y1="170" x2="350" y2="270"/>
+      </g>
+      <g font-size="10" fill="#ddd" text-anchor="middle" font-weight="600">
+        <g class="gp" style="--d:.85s"><rect x="30" y="52" width="112" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="86" y="71">Missão</text></g>
+        <g class="gp" style="--d:.95s"><rect x="160" y="22" width="120" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="220" y="41">Fontes de dados</text></g>
+        <g class="gp" style="--d:1.05s"><rect x="298" y="52" width="112" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="354" y="71">Gatilho</text></g>
+        <g class="gp" style="--d:1.15s"><rect x="26" y="258" width="128" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="90" y="277">Regras de decisão</text></g>
+        <g class="gp" style="--d:1.25s"><rect x="164" y="290" width="112" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="220" y="309">Guardrails</text></g>
+        <g class="gp" style="--d:1.35s"><rect x="298" y="258" width="120" height="30" rx="8" fill="#232427" stroke="#3a3a55"/><text x="358" y="277">Ferramentas</text></g>
+      </g>
+      <!-- autonomy dial hint -->
+      <g class="g" style="--d:1.5s"><text x="220" y="238" text-anchor="middle" font-size="9" fill="#a0a0a0">+ autonomia definida por você</text></g>
+    </svg>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 10 — GESTÃO → EXECUÇÃO COM IA ═════ -->
+<div class="slide-container tmpl-full" data-slide-index="9">
   <div style="text-align:left">
-    <h2 style="font-size:var(--text-h2);font-weight:600;line-height:var(--leading-tight)">As <span class="highlight">4 perguntas</span> do conselho</h2>
-    <p style="font-size:var(--text-body);color:var(--color-text-muted);margin-top:var(--space-3)">O semáforo que o executivo precisa ver em cada projeto do portfólio.</p>
+    <span class="slide-tag anim" style="--d:.05s">Como posicionar a IA</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Uma app de <span class="highlight">gestão</span> que agora também <span class="highlight">executa</span></h2>
+    <p class="anim" style="--d:.3s;font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Não somos "uma empresa de IA" — isso remete a modelo, chip, data lake, e abre uma competição gigante. Somos a plataforma que modela o seu processo, agora com IA embarcada para executá-lo.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:var(--space-5);align-items:center">
+    <div class="anim" style="--d:.5s;background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-6)">
+      <div style="font-size:var(--text-caption);color:var(--color-text-muted);font-weight:600;letter-spacing:.06em">ANTES · SOFTWARE DETERMINÍSTICO</div>
+      <div style="font-size:var(--text-h4);font-weight:600;margin:var(--space-3) 0">"Se 5 &gt; 2, aprovado. Senão, reprovado."</div>
+      <p style="font-size:var(--text-body-sm);color:var(--color-text-secondary);margin:0;line-height:var(--leading-normal)">O software organizava o trabalho. Alguém ainda tinha que escrever o briefing, criar e distribuir as tarefas.</p>
+    </div>
+    <div class="anim-pop" style="--d:.75s;display:flex;flex-direction:column;align-items:center;color:var(--color-purple)">
+      <svg width="70" height="40" viewBox="0 0 70 40"><line x1="4" y1="20" x2="58" y2="20" stroke="#6164ff" stroke-width="3"/><polygon points="58,12 70,20 58,28" fill="#6164ff"/></svg>
+      <span style="font-size:1.5vmin;color:var(--color-text-muted);margin-top:.5vmin">+ IA</span>
+    </div>
+    <div class="anim" style="--d:.95s;background:linear-gradient(135deg,#2e1a3a,#3a2a4a);border-radius:var(--radius-md);padding:var(--space-6);border:1px solid #c07be8">
+      <div style="font-size:var(--text-caption);color:#e0a5ff;font-weight:600;letter-spacing:.06em">AGORA · EXECUÇÃO COGNITIVA</div>
+      <div style="font-size:var(--text-h4);font-weight:600;margin:var(--space-3) 0">Agentes fazem o trabalho cognitivo</div>
+      <p style="font-size:var(--text-body-sm);color:var(--color-text-secondary);margin:0;line-height:var(--leading-normal)">Bianca escreve o briefing. Gabi distribui as tarefas. O que o software não fazia, o agente executa — dentro do processo.</p>
+    </div>
+  </div>
+  <p class="anim" style="--d:1.2s;text-align:center;font-size:var(--text-body-sm);color:var(--color-text-muted)">Fala com <span class="text-purple">inovação</span>, não com o time de dados/IA — que está construindo router, camada de dados e a própria arquitetura.</p>
+</div>
+
+<!-- ═════ SLIDE 11 — PORTFÓLIO DE PROJETOS ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="10">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">Padrão 2</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Portfólio de<br><span class="highlight">Projetos</span></h2>
+    <ul class="bullet-list">
+      <li class="anim" style="--d:.3s">Formulário de abertura → comitê → projeto com template de fases, custos e KPIs.</li>
+      <li class="anim" style="--d:.5s">Vários projetos viram portfólio com semáforos para o C-Level acompanhar.</li>
+      <li class="anim" style="--d:.7s">Jira e Azure DevOps são fortes no card do dev — mas não entregam a visão executiva. A monday é forte no portfólio.</li>
+      <li class="anim" style="--d:.9s">Conecta com Jira, SAP ou onde os projetos já vivem.</li>
+    </ul>
+  </div>
+  <div class="diagram-col">
+    <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <defs><marker id="pb" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#666"/></marker></defs>
+      <g class="gp" style="--d:.3s"><rect x="8" y="96" width="52" height="66" rx="5" fill="#1a1a2e" stroke="#e8a5e0" stroke-width="1.5"/><line x1="18" y1="112" x2="51" y2="112" stroke="#d4906a" stroke-width="1.5"/><line x1="18" y1="121" x2="51" y2="121" stroke="#d4906a" stroke-width="1.5"/><line x1="18" y1="130" x2="44" y2="130" stroke="#d4906a" stroke-width="1.5"/><text x="34" y="178" text-anchor="middle" font-size="10" fill="#888">Form</text></g>
+      <line class="draw" style="--d:.5s;--len:30" x1="61" y1="129" x2="90" y2="129" stroke="#666" stroke-width="1.5" marker-end="url(#pb)"/>
+      <g class="gp" style="--d:.58s"><rect x="92" y="108" width="84" height="42" rx="6" fill="#2a1a2e" stroke="#e8a5e0" stroke-width="1.5"/><text x="134" y="127" text-anchor="middle" font-size="11" fill="#d0a0d0" font-weight="600">Comitê</text><text x="134" y="142" text-anchor="middle" font-size="9" fill="#888">Aprovação</text></g>
+      <line class="draw" style="--d:.78s;--len:28" x1="177" y1="129" x2="204" y2="129" stroke="#666" stroke-width="1.5" marker-end="url(#pb)"/>
+      <g class="gp" style="--d:.86s"><rect x="206" y="103" width="90" height="52" rx="6" fill="#1e1a0e" stroke="#f5cc6e" stroke-width="3"/><text x="251" y="128" text-anchor="middle" font-size="11" fill="#f5cc6e" font-weight="600">Projeto</text><text x="251" y="144" text-anchor="middle" font-size="9" fill="#aa8800">Fases · KPIs</text></g>
+      <line class="draw" style="--d:1.06s;--len:24" x1="297" y1="129" x2="320" y2="129" stroke="#666" stroke-width="1.5" marker-end="url(#pb)"/>
+      <g class="gp" style="--d:1.14s">
+        <ellipse cx="378" cy="129" rx="58" ry="35" fill="none" stroke="#f4a45a" stroke-width="1" opacity=".55"/>
+        <ellipse cx="378" cy="129" rx="52" ry="30" fill="none" stroke="#f4a45a" stroke-width="1.5"/>
+        <rect x="350" y="114" width="56" height="30" rx="5" fill="#1e150a" stroke="#f4a45a" stroke-width="1.5"/>
+        <text x="378" y="129" text-anchor="middle" font-size="10" fill="#f4a45a" font-weight="600">Portfólio</text>
+        <text x="378" y="141" text-anchor="middle" font-size="8" fill="#cc7722">Exec. view</text>
+      </g>
+      <g font-size="9" fill="#00c875" font-weight="600">
+        <text class="g" style="--d:1.4s" x="440" y="112">✓ Escopo</text>
+        <text class="g" style="--d:1.5s" x="440" y="126">✓ Orçamento</text>
+        <text class="g" style="--d:1.6s" x="440" y="140">✓ Engaj.</text>
+        <text class="g" style="--d:1.7s" x="440" y="154">✓ Fornec.</text>
+      </g>
+      <line class="draw" style="--d:1.5s;--len:20" x1="378" y1="160" x2="378" y2="178" stroke="#555" stroke-width="1.3"/>
+      <line class="draw" style="--d:1.55s;--len:260" x1="210" y1="178" x2="468" y2="178" stroke="#555" stroke-width="1.3"/>
+      <g font-size="7.5" fill="#888" text-anchor="middle">
+        <g class="gp" style="--d:1.7s"><rect x="208" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55"/><text x="230" y="212">PMO</text></g>
+        <g class="gp" style="--d:1.76s"><rect x="256" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55"/><text x="278" y="212">TI</text></g>
+        <g class="gp" style="--d:1.82s"><rect x="304" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55"/><text x="326" y="212">CAPEX</text></g>
+        <g class="gp" style="--d:1.88s"><rect x="356" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55"/><text x="378" y="212">Jurídico</text></g>
+        <g class="gp" style="--d:1.94s"><rect x="404" y="193" width="44" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55"/><text x="426" y="212">Shared</text></g>
+        <g class="gp" style="--d:2s"><rect x="440" y="193" width="40" height="30" rx="3" fill="#1e1e2a" stroke="#3a3a55"/><text x="460" y="212">+</text></g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 12 — AS 4 PERGUNTAS DO CONSELHO ═════ -->
+<div class="slide-container tmpl-stats" data-slide-index="11">
+  <div style="text-align:left">
+    <span class="slide-tag anim" style="--d:.05s">O semáforo executivo</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">As <span class="highlight">4 perguntas</span> do conselho</h2>
+    <p class="anim" style="--d:.3s;font-size:var(--text-body);color:var(--color-text-muted);margin-top:var(--space-2)">O que o executivo precisa ver em cada projeto do portfólio.</p>
   </div>
   <div class="stat-grid">
-    <div class="stat-tile">
-      <div class="st-num" style="color:var(--color-purple)">01</div>
-      <div class="st-q">Escopo</div>
-      <div class="st-sub">O projeto está dentro do planejado, fora ou com mudança significativa?</div>
-    </div>
-    <div class="stat-tile">
-      <div class="st-num" style="color:var(--color-yellow)">02</div>
-      <div class="st-q">Orçamento</div>
-      <div class="st-sub">O envelope financeiro está sendo respeitado? Há desvios que exigem decisão?</div>
-    </div>
-    <div class="stat-tile">
-      <div class="st-num" style="color:var(--color-green)">03</div>
-      <div class="st-q">Engajamento</div>
-      <div class="st-sub">Os executivos responsáveis estão ativamente comprometidos com o projeto?</div>
-    </div>
-    <div class="stat-tile">
-      <div class="st-num" style="color:var(--color-red)">04</div>
-      <div class="st-q">Fornecedores</div>
-      <div class="st-sub">Os parceiros e contratados estão entregando no prazo e na qualidade esperada?</div>
-    </div>
+    <div class="stat-tile anim-pop" style="--d:.45s"><div class="st-num text-purple">01</div><div class="st-q">Escopo</div><div class="st-sub">Está dentro do planejado, fora ou com mudança significativa?</div></div>
+    <div class="stat-tile anim-pop" style="--d:.58s"><div class="st-num text-yellow">02</div><div class="st-q">Orçamento</div><div class="st-sub">O envelope financeiro está sendo respeitado? Há desvios que exigem decisão?</div></div>
+    <div class="stat-tile anim-pop" style="--d:.71s"><div class="st-num text-green">03</div><div class="st-q">Engajamento</div><div class="st-sub">Os executivos responsáveis estão ativamente comprometidos?</div></div>
+    <div class="stat-tile anim-pop" style="--d:.84s"><div class="st-num text-red">04</div><div class="st-q">Fornecedores</div><div class="st-sub">Parceiros e contratados estão entregando no prazo e na qualidade?</div></div>
   </div>
 </div>
 
-<!-- ════════════════ SLIDE 9 — MONDAY VS SISTEMAS DE RECORD ════════════════ -->
-<div class="slide-container tmpl-compare slide-9" data-slide-index="8">
-  <div class="compare-panel panel-monday">
+<!-- ═════ SLIDE 13 — IA TAMBÉM É PORTFÓLIO ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="12">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">Padrão 3</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">IA também é<br><span class="highlight">portfólio</span></h2>
+    <ul class="bullet-list">
+      <li class="anim" style="--d:.3s">Cada iniciativa de IA nasce como piloto isolado — sem dono, sem orçamento formal, sem critério de sucesso.</li>
+      <li class="anim" style="--d:.5s">O conselho já cobra ROI de IA com o mesmo rigor de um CAPEX. A mesma disciplina de portfólio se aplica.</li>
+      <li class="anim" style="--d:.7s">Serasa foi o caso: o Presidente decidiu tratar IA como projeto rastreável — e pediu 4 POCs mesmo já tendo plataforma própria.</li>
+    </ul>
+  </div>
+  <div class="diagram-col">
+    <svg viewBox="0 0 480 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <defs><marker id="ia" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#666"/></marker></defs>
+      <text class="g" style="--d:.3s" x="56" y="20" text-anchor="middle" font-size="9" fill="#e57373" font-weight="600">sem dono · sem budget</text>
+      <g class="gp" style="--d:.4s"><rect x="8" y="30" width="96" height="54" rx="6" fill="#1a1a2e" stroke="#666" stroke-width="1.5" stroke-dasharray="4,3"/><text x="56" y="52" text-anchor="middle" font-size="8" fill="#8A99FF" font-weight="600">PILOTO</text><text x="56" y="67" text-anchor="middle" font-size="11" fill="#ddd" font-weight="600">Atendimento</text></g>
+      <g class="gp" style="--d:.52s"><rect x="8" y="128" width="96" height="54" rx="6" fill="#1a1a2e" stroke="#666" stroke-width="1.5" stroke-dasharray="4,3"/><text x="56" y="150" text-anchor="middle" font-size="8" fill="#8A99FF" font-weight="600">PILOTO</text><text x="56" y="165" text-anchor="middle" font-size="11" fill="#ddd" font-weight="600">Jurídico</text></g>
+      <g class="gp" style="--d:.64s"><rect x="8" y="226" width="96" height="54" rx="6" fill="#1a1a2e" stroke="#666" stroke-width="1.5" stroke-dasharray="4,3"/><text x="56" y="248" text-anchor="middle" font-size="8" fill="#8A99FF" font-weight="600">PILOTO</text><text x="56" y="263" text-anchor="middle" font-size="11" fill="#ddd" font-weight="600">Vendas</text></g>
+      <line class="draw" style="--d:.85s;--len:110" x1="104" y1="57" x2="188" y2="118" stroke="#666" stroke-width="1.5" marker-end="url(#ia)"/>
+      <line class="draw" style="--d:.92s;--len:90" x1="104" y1="155" x2="188" y2="155" stroke="#666" stroke-width="1.5" marker-end="url(#ia)"/>
+      <line class="draw" style="--d:.99s;--len:110" x1="104" y1="253" x2="188" y2="192" stroke="#666" stroke-width="1.5" marker-end="url(#ia)"/>
+      <g class="gp" style="--d:1.1s">
+        <ellipse cx="255" cy="155" rx="58" ry="35" fill="none" stroke="#f4a45a" stroke-width="1" opacity=".6"/>
+        <ellipse cx="255" cy="155" rx="52" ry="30" fill="none" stroke="#f4a45a" stroke-width="1.5"/>
+        <rect x="227" y="140" width="56" height="30" rx="5" fill="#1e150a" stroke="#f4a45a" stroke-width="1.5"/>
+        <text x="255" y="155" text-anchor="middle" font-size="9.5" fill="#f4a45a" font-weight="600">Portfólio</text>
+        <text x="255" y="167" text-anchor="middle" font-size="8" fill="#cc7722">de IA</text>
+      </g>
+      <line class="draw" style="--d:1.35s;--len:30" x1="284" y1="155" x2="316" y2="155" stroke="#666" stroke-width="1.5" marker-end="url(#ia)"/>
+      <g font-size="9" fill="#00c875" font-weight="600">
+        <text class="g" style="--d:1.5s" x="322" y="117">✓ Escopo</text>
+        <text class="g" style="--d:1.58s" x="322" y="131">✓ Orçamento</text>
+        <text class="g" style="--d:1.66s" x="322" y="145">✓ Engaj.</text>
+        <text class="g" style="--d:1.74s" x="322" y="159">✓ Fornec.</text>
+      </g>
+      <line class="draw" style="--d:1.7s;--len:30" x1="345" y1="168" x2="345" y2="196" stroke="#555" stroke-width="1.3" marker-end="url(#ia)"/>
+      <g class="gp" style="--d:1.85s"><rect x="300" y="198" width="90" height="46" rx="6" fill="#6164ff" stroke="#4545dd" stroke-width="1.5"/><text x="345" y="217" text-anchor="middle" font-size="11" fill="white" font-weight="600">Conselho</text><text x="345" y="232" text-anchor="middle" font-size="8" fill="#dcdcff">Visão executiva</text></g>
+    </svg>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 14 — MONDAY VS SISTEMAS DE RECORD ═════ -->
+<div class="slide-container tmpl-compare" data-slide-index="13">
+  <div class="compare-panel panel-monday anim" style="--d:.2s">
     <h3>A monday gerencia o <span style="color:var(--color-yellow)">fluxo</span></h3>
-    <div style="display:flex;flex-direction:column;gap:var(--space-4)">
-      <div class="compare-item"><div class="ci-dot"></div><span>Criação e orquestração de campanhas — do briefing à arte final</span></div>
-      <div class="compare-item"><div class="ci-dot"></div><span>Projetos: do formulário de intake até a entrega ao portfólio</span></div>
-      <div class="compare-item"><div class="ci-dot"></div><span>Tickets de serviço: abertura, SLA, resolução e devolução ao solicitante</span></div>
-      <div class="compare-item"><div class="ci-dot"></div><span>Visibilidade executiva em tempo real — sem depender de relatório manual</span></div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <div class="compare-item"><div class="ci-dot"></div><span>Campanhas — do briefing à arte final</span></div>
+      <div class="compare-item"><div class="ci-dot"></div><span>Projetos — do intake à entrega no portfólio</span></div>
+      <div class="compare-item"><div class="ci-dot"></div><span>Tickets — abertura, SLA, resolução e devolução</span></div>
+      <div class="compare-item"><div class="ci-dot"></div><span>Visibilidade executiva em tempo real</span></div>
     </div>
-    <p style="font-size:var(--text-body-sm);color:rgba(255,255,255,0.6);margin-top:auto;padding-top:var(--space-4)">
-      E-mail, Teams e Excel não controlam etapas. A monday controla.
-    </p>
+    <p style="font-size:var(--text-body-sm);color:rgba(255,255,255,0.65);margin-top:auto;padding-top:var(--space-3)">E-mail, Teams e Excel não controlam etapas. A monday controla.</p>
   </div>
-  <div class="compare-panel panel-other">
+  <div class="compare-panel panel-other anim" style="--d:.4s">
     <h3>Salesforce, SAP, Jira ficam com o <span style="color:var(--color-text-muted)">registro</span></h3>
-    <div style="display:flex;flex-direction:column;gap:var(--space-4)">
-      <div class="compare-item"><div class="ci-dot"></div><span>Salesforce: recebe a arte pronta e dispara a campanha</span></div>
-      <div class="compare-item"><div class="ci-dot"></div><span>SAP: registra o cadastro final do fornecedor ou o pagamento do processo jurídico</span></div>
-      <div class="compare-item"><div class="ci-dot"></div><span>Jira: executa as tasks de dev que o time do BTG especificou na monday</span></div>
-      <div class="compare-item"><div class="ci-dot"></div><span>ServiceNow / CMDB: gerencia ativos e configurações complexas de infraestrutura</span></div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+      <div class="compare-item"><div class="ci-dot"></div><span>Salesforce: recebe a arte pronta e dispara</span></div>
+      <div class="compare-item"><div class="ci-dot"></div><span>SAP: registra o cadastro do fornecedor ou o pagamento</span></div>
+      <div class="compare-item"><div class="ci-dot"></div><span>Jira: executa as tasks de dev especificadas na monday</span></div>
+      <div class="compare-item"><div class="ci-dot"></div><span>ServiceNow / CMDB: ativos e configurações de infra</span></div>
     </div>
-    <p style="font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:auto;padding-top:var(--space-4)">
-      A monday não concorre — ela entrega o input para esses sistemas funcionarem.
-    </p>
+    <p style="font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:auto;padding-top:var(--space-3)">A monday não concorre — ela entrega o input para esses sistemas funcionarem.</p>
   </div>
 </div>
 
-<!-- ════════════════ SLIDE 10 — REFERÊNCIAS ════════════════ -->
-<div class="slide-container tmpl-3col slide-10" data-slide-index="9">
+<!-- ═════ SLIDE 15 — ROI / ALAVANCAS ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="14">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">O ROI tangível</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Tempo e produtividade<br><span class="highlight">de volta</span> para o time</h2>
+    <ul class="bullet-list">
+      <li class="anim" style="--d:.3s"><strong>BTG:</strong> ROI de ~29× — cerca de 288 horas por usuário/ano economizadas.</li>
+      <li class="anim" style="--d:.5s">A conta é feita de alavancas: cada integração, automação, quadro e documento devolve minutos que alguém gastaria manualmente.</li>
+      <li class="anim" style="--d:.7s">Não é reduzir time — é parar de precisar crescê-lo (como o Inter, que devolveu licenças ao automatizar o atendimento).</li>
+    </ul>
+  </div>
+  <div class="diagram-col">
+    <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <defs><marker id="ro" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#00c875"/></marker></defs>
+      <!-- lever cards -->
+      <g font-size="10" fill="#c3ced8">
+        <g class="gp" style="--d:.4s"><rect x="10" y="20" width="150" height="44" rx="8" fill="#232427" stroke="#3a3a55"/><text x="24" y="40" font-weight="600" fill="#fff">Integrações</text><text x="24" y="55" font-size="9" fill="#a0a0a0">6 min × 278 mil</text></g>
+        <g class="gp" style="--d:.52s"><rect x="10" y="78" width="150" height="44" rx="8" fill="#232427" stroke="#3a3a55"/><text x="24" y="98" font-weight="600" fill="#fff">Automações</text><text x="24" y="113" font-size="9" fill="#a0a0a0">15s × 129 mil</text></g>
+        <g class="gp" style="--d:.64s"><rect x="10" y="136" width="150" height="44" rx="8" fill="#232427" stroke="#3a3a55"/><text x="24" y="156" font-weight="600" fill="#fff">Quadros</text><text x="24" y="171" font-size="9" fill="#a0a0a0">20 min cada</text></g>
+        <g class="gp" style="--d:.76s"><rect x="10" y="194" width="150" height="44" rx="8" fill="#232427" stroke="#3a3a55"/><text x="24" y="214" font-weight="600" fill="#fff">Docs · Forms</text><text x="24" y="229" font-size="9" fill="#a0a0a0">relatórios · comms</text></g>
+      </g>
+      <!-- arrows to accumulator -->
+      <g stroke="#00c875" stroke-width="1.4" opacity=".7">
+        <line class="draw" style="--d:.9s;--len:130" x1="160" y1="42" x2="250" y2="120" marker-end="url(#ro)"/>
+        <line class="draw" style="--d:.98s;--len:130" x1="160" y1="100" x2="250" y2="135" marker-end="url(#ro)"/>
+        <line class="draw" style="--d:1.06s;--len:130" x1="160" y1="158" x2="250" y2="150" marker-end="url(#ro)"/>
+        <line class="draw" style="--d:1.14s;--len:130" x1="160" y1="216" x2="250" y2="165" marker-end="url(#ro)"/>
+      </g>
+      <!-- hours accumulator -->
+      <g class="gp" style="--d:1.2s"><rect x="254" y="96" width="120" height="76" rx="12" fill="#0d2b1a" stroke="#00c875" stroke-width="2"/><text x="314" y="126" text-anchor="middle" font-size="20" fill="#00c875" font-weight="600">506 mil</text><text x="314" y="146" text-anchor="middle" font-size="10" fill="#8fd9b6">horas / ano</text><text x="314" y="162" text-anchor="middle" font-size="9" fill="#8fd9b6">288 h / usuário</text></g>
+      <line class="draw" style="--d:1.45s;--len:34" x1="374" y1="134" x2="410" y2="134" stroke="#00c875" stroke-width="2" marker-end="url(#ro)"/>
+      <!-- ROI badge -->
+      <g class="gp" style="--d:1.55s"><circle cx="410" cy="200" r="46" fill="#1e150a" stroke="#ffcb00" stroke-width="2"/><text x="410" y="196" text-anchor="middle" font-size="24" fill="#ffcb00" font-weight="600">29×</text><text x="410" y="216" text-anchor="middle" font-size="9" fill="#cc9a00">ROI · BTG</text></g>
+      <text class="g" style="--d:1.75s" x="230" y="300" text-anchor="middle" font-size="9" fill="#a0a0a0">tempo economizado × salário médio = valor devolvido ao negócio</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 16 — VIBE CODING: O CUSTO REAL ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="15">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">O maior concorrente</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Construir é barato.<br><span class="highlight">Manter</span> é que custa</h2>
+    <ul class="bullet-list">
+      <li class="anim" style="--d:.3s">"Não fazer nada e criar por vibe-coding" é a maior ameaça. O PicPay chegou a copiar a tela da monday.</li>
+      <li class="anim" style="--d:.5s">Custo inicial baixo, mas cresce exponencial: manutenção, risco de vazamento, infra, bibliotecas antigas.</li>
+      <li class="anim" style="--d:.7s">R$ 1 milhão/ano não mantém uma equipe de 3 pessoas para sustentar isso. É o legado de amanhã.</li>
+    </ul>
+  </div>
+  <div class="diagram-col">
+    <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <!-- axes -->
+      <line class="draw" style="--d:.3s;--len:220" x1="50" y1="250" x2="50" y2="30" stroke="#555" stroke-width="1.5"/>
+      <line class="draw" style="--d:.4s;--len:380" x1="50" y1="250" x2="430" y2="250" stroke="#555" stroke-width="1.5"/>
+      <text class="g" style="--d:.5s" x="20" y="40" font-size="10" fill="#a0a0a0" transform="rotate(-90 20,40)">custo total</text>
+      <text class="g" style="--d:.5s" x="240" y="278" text-anchor="middle" font-size="10" fill="#a0a0a0">tempo →</text>
+      <!-- monday flat line -->
+      <path class="draw" style="--d:.7s;--len:400" d="M50,210 L430,190" fill="none" stroke="#6164ff" stroke-width="3"/>
+      <g class="g" style="--d:1.5s"><rect x="300" y="150" width="120" height="26" rx="6" fill="#232427" stroke="#6164ff"/><text x="360" y="167" text-anchor="middle" font-size="10" fill="#8A99FF" font-weight="600">monday (SaaS)</text></g>
+      <!-- vibe-coding exponential curve -->
+      <path class="draw" style="--d:1s;--len:600" d="M50,240 C160,238 250,220 320,150 C370,100 400,60 425,40" fill="none" stroke="#ff3d57" stroke-width="3"/>
+      <g class="g" style="--d:1.8s"><rect x="250" y="52" width="150" height="26" rx="6" fill="#2a1518" stroke="#ff3d57"/><text x="325" y="69" text-anchor="middle" font-size="10" fill="#ff8a95" font-weight="600">construir + manter</text></g>
+      <!-- risk labels -->
+      <g class="g" style="--d:2.1s" font-size="8.5" fill="#ff8a95">
+        <text x="120" y="228">vazamento</text><text x="200" y="196">infra</text><text x="280" y="150">manutenção</text><text x="360" y="110">legado</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 17 — CONCORRÊNCIA ═════ -->
+<div class="slide-container tmpl-full" data-slide-index="16">
+  <div style="text-align:left">
+    <span class="slide-tag anim" style="--d:.05s">Contra quem jogamos</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">Não competir por <span class="highlight">feature</span> — competir por <span class="highlight">visão executiva</span></h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)">
+    <div class="feature-card anim" style="--d:.4s"><span class="fc-tag">Jira · Azure DevOps</span><h4>Forte no card do dev</h4><p>Pegajoso e virou padrão. Sem visão executiva de portfólio. Ataque: não compare funcionalidade — leve a camada gerencial que eles não têm.</p></div>
+    <div class="feature-card anim" style="--d:.55s"><span class="fc-tag">ClickUp</span><h4>Batalha de preço</h4><p>Visualmente agradável e mais barato (~US$10). A monday é mais completa — precisa de estratégia comercial e diferencial claro.</p></div>
+    <div class="feature-card anim" style="--d:.7s"><span class="fc-tag">Vibe-coding / não fazer nada</span><h4>A maior ameaça</h4><p>Barato de criar, caro de manter, cheio de risco. Mostre a curva de custo total no tempo.</p></div>
+  </div>
+  <p class="anim" style="--d:.9s;text-align:center;font-size:var(--text-body-sm);color:var(--color-text-muted)">A dor é real em qualquer área — o gargalo é o <span class="text-yellow">orçamento</span>. Por isso marketing (que tem verba) é a porta de entrada.</p>
+</div>
+
+<!-- ═════ SLIDE 18 — ESTRATÉGIA SANDUÍCHE ═════ -->
+<div class="slide-container tmpl-content-img" data-slide-index="17">
+  <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+    <span class="slide-tag anim" style="--d:.05s">Com quem falar</span>
+    <h2 class="anim" style="--d:.15s;font-size:var(--text-h2);font-weight:600">A estratégia<br><span class="highlight">sanduíche</span></h2>
+    <ul class="bullet-list">
+      <li class="anim" style="--d:.3s">O analista e o gerente têm o <strong>detalhe da dor</strong>, mas não conseguem comunicá-la para cima (foi o caso do C6).</li>
+      <li class="anim" style="--d:.5s">O diretor muitas vezes <strong>nem sabe do problema</strong> — ele é atualizado na reunião e segue.</li>
+      <li class="anim" style="--d:.7s">Somos nós, de forma consultiva, que traduzimos a dor para o nível executivo. Mapear embaixo, entrar por cima.</li>
+    </ul>
+  </div>
+  <div class="diagram-col">
+    <svg viewBox="0 0 440 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <defs><marker id="sw" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#ffcb00"/></marker></defs>
+      <!-- top: C-Level -->
+      <g class="gp" style="--d:.3s"><rect x="90" y="30" width="260" height="60" rx="12" fill="#6164ff"/><text x="220" y="58" text-anchor="middle" font-size="14" fill="#fff" font-weight="600">C-Level / Diretoria</text><text x="220" y="78" text-anchor="middle" font-size="10" fill="#dcdcff">decide o orçamento · não vê o problema</text></g>
+      <!-- bottom: analyst/manager -->
+      <g class="gp" style="--d:.5s"><rect x="90" y="230" width="260" height="60" rx="12" fill="#232427" stroke="#00c875" stroke-width="1.6"/><text x="220" y="258" text-anchor="middle" font-size="14" fill="#00c875" font-weight="600">Analista / Gerente</text><text x="220" y="278" text-anchor="middle" font-size="10" fill="#8fd9b6">tem a dor · não comunica pra cima</text></g>
+      <!-- middle: monday consultative -->
+      <g class="gp" style="--d:.75s"><rect x="130" y="140" width="180" height="44" rx="10" fill="#1e150a" stroke="#ffcb00" stroke-width="2"/><text x="220" y="167" text-anchor="middle" font-size="12" fill="#ffcb00" font-weight="600">monday · consultivo</text></g>
+      <!-- arrows: up from bottom to middle, up from middle to top -->
+      <line class="draw" style="--d:1s;--len:60" x1="220" y1="230" x2="220" y2="188" stroke="#ffcb00" stroke-width="2" marker-end="url(#sw)"/>
+      <line class="draw" style="--d:1.2s;--len:60" x1="220" y1="140" x2="220" y2="94" stroke="#ffcb00" stroke-width="2" marker-end="url(#sw)"/>
+      <text class="g" style="--d:1.4s" x="330" y="212" font-size="9" fill="#a0a0a0">mapeia a dor</text>
+      <text class="g" style="--d:1.5s" x="330" y="120" font-size="9" fill="#a0a0a0">traduz p/ o negócio</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ═════ SLIDE 19 — CASES ═════ -->
+<div class="slide-container tmpl-3col" data-slide-index="18">
   <div>
-    <h2 style="font-size:var(--text-h2);font-weight:600;line-height:var(--leading-tight);text-align:left">Quem já está nesse caminho</h2>
-    <p style="font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:var(--space-3)">Cases reais — cada um com entrada diferente, mesmo padrão de expansão.</p>
+    <span class="slide-tag anim" style="--d:.05s">Prova social</span>
+    <h2 class="anim" style="--d:.12s;font-size:var(--text-h2);font-weight:600;text-align:left">Quem já está nesse caminho</h2>
+    <p class="anim" style="--d:.28s;font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:var(--space-2)">Cada um com entrada diferente — mesmo padrão de expansão.</p>
   </div>
   <div class="client-row">
-    <div class="client-card">
-      <div class="cc-name">Cielo</div>
-      <div class="cc-area">Portfólio de Projetos</div>
-      <div class="cc-desc">CEO conectou com a visão de torre de investimentos e acompanhamento de projetos estratégicos pela diretoria.</div>
-    </div>
-    <div class="client-card">
-      <div class="cc-name">Serasa</div>
-      <div class="cc-area">PMO + Iniciativas de IA</div>
-      <div class="cc-desc">Presidente identificou o uso para o escritório de PMOs e para tratar iniciativas de IA como projetos rastreáveis.</div>
-    </div>
-    <div class="client-card">
-      <div class="cc-name">BTG</div>
-      <div class="cc-area">Governança · UX · Marketing</div>
-      <div class="cc-desc">300 devs do time Salesforce migrando para a monday para especificação. Substituindo o Azure DevOps.</div>
-    </div>
-    <div class="client-card">
-      <div class="cc-name">JP Morgan</div>
-      <div class="cc-area">Maior negócio do Q2</div>
-      <div class="cc-desc">Expansão de +5.000 usuários. Entrou pelo PMO, expandiu para projetos de todas as áreas.</div>
-    </div>
-    <div class="client-card">
-      <div class="cc-name">Equatorial</div>
-      <div class="cc-area">30k colaboradores</div>
-      <div class="cc-desc">Fortaleza em gestão de projetos. Expansão em andamento para compliance — empresa altamente regulamentada.</div>
-    </div>
+    <div class="client-card anim" style="--d:.4s"><div class="cc-name">Cielo</div><div class="cc-area">Portfólio de Projetos</div><div class="cc-desc">CEO conectou com a torre de investimentos e acompanhamento estratégico.</div></div>
+    <div class="client-card anim" style="--d:.5s"><div class="cc-name">Serasa</div><div class="cc-area">PMO + IA</div><div class="cc-desc">Presidente tratou iniciativas de IA como projetos rastreáveis. 4 POCs.</div></div>
+    <div class="client-card anim" style="--d:.6s"><div class="cc-name">BTG</div><div class="cc-area">Governança · UX · Mkt</div><div class="cc-desc">300 devs migrando do Azure DevOps para especificar na monday.</div></div>
+    <div class="client-card anim" style="--d:.7s"><div class="cc-name">JP Morgan</div><div class="cc-area">Maior negócio Q2</div><div class="cc-desc">+5.000 usuários. Entrou pelo PMO, expandiu para todas as áreas.</div></div>
+    <div class="client-card anim" style="--d:.8s"><div class="cc-name">Record</div><div class="cc-area">Área gráfica</div><div class="cc-desc">Demandas dos programas entram, priorizam, distribuem, vão ao ar. Mesmo fluxo.</div></div>
   </div>
 </div>
 
-<!-- ════════════════ SLIDE 11 — CLOSING ════════════════ -->
-<div class="slide-container tmpl-cover slide-11" data-slide-index="10">
+<!-- ═════ SLIDE 20 — CLOSING ═════ -->
+<div class="slide-container tmpl-cover" data-slide-index="19">
   <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-5);text-align:center">
-    <h1 style="font-size:var(--text-h1);font-weight:600;line-height:var(--leading-tight)">
-      A oportunidade<br>está no <span class="highlight">fluxo</span>
-    </h1>
-    <h3 style="font-size:var(--text-h3);font-weight:400;color:var(--color-text-secondary)">
-      Não no registro.
-    </h3>
-    <p style="font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:var(--space-6)">
-      Toda área que recebe demandas, prioriza e distribui é uma conta enterprise esperando ser descoberta.
-    </p>
+    <h1 class="anim" style="--d:.1s;font-size:var(--text-h1);font-weight:600;line-height:var(--leading-tight)">A oportunidade<br>está no <span class="highlight">fluxo</span></h1>
+    <h3 class="anim" style="--d:.3s;font-size:var(--text-h3);font-weight:400;color:var(--color-text-secondary)">Não no registro. E agora, a IA executa o fluxo.</h3>
+    <p class="anim" style="--d:.5s;font-size:var(--text-body-sm);color:var(--color-text-muted);margin-top:var(--space-5);max-width:60%">Toda área que recebe demandas, prioriza e distribui é uma conta enterprise esperando ser descoberta.</p>
   </div>
-  <div class="logo-container">
-    <svg class="monday-logo" width="282" height="50" viewBox="0 0 282 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.68474 35.762C3.70108 35.7602 1.87466 34.7272 0.914601 33.0642C-0.0454546 31.4011 0.0120846 29.3698 1.06488 27.7591L10.8879 12.7341C11.8969 11.0981 13.7529 10.1154 15.7356 10.1675C17.7182 10.2196 19.5153 11.2982 20.4292 12.9847C21.3431 14.6713 21.2298 16.7001 20.1335 18.2836L10.3163 33.3086C9.31775 34.8373 7.56703 35.7647 5.68474 35.762Z" fill="#FB275D"/><path d="M22.4209 35.7618C20.4405 35.7601 18.6171 34.7296 17.6586 33.0704C16.7001 31.4113 16.7576 29.3849 17.8086 27.778L27.6127 12.7887C28.6058 11.1288 30.4684 10.1226 32.4659 10.1668C34.4635 10.211 36.2755 11.2985 37.1875 13.0005C38.0995 14.7025 37.9651 16.7459 36.8373 18.325L27.0332 33.3143C26.0386 34.836 24.296 35.7607 22.4209 35.7618Z" fill="#FFCC00"/><path d="M38.7383 35.7925C41.7384 35.7925 44.1705 33.3647 44.1705 30.3698C44.1705 27.3749 41.7384 24.947 38.7383 24.947C35.7382 24.947 33.3062 27.3749 33.3062 30.3698C33.3062 33.3647 35.7382 35.7925 38.7383 35.7925Z" fill="#00CA72"/><path d="M214.619 45.1879L219.096 34.827L209.273 11.9539H217.531L223.138 26.749L228.875 11.9539H236.786L222.617 45.1879H214.619Z" fill="white"/><path d="M191.966 11.6026C195.617 11.6026 198.181 13.2709 199.485 15.4221V11.9538H206.918V36.4513H199.485V32.983C198.138 35.1342 195.574 36.8025 191.966 36.8025C186.011 36.8025 181.317 31.8855 181.317 24.1587C181.317 16.4318 186.011 11.6026 191.966 11.6026ZM188.88 24.1587C188.88 28.066 191.357 30.2611 194.183 30.2611C197.008 30.2611 199.485 28.1099 199.485 24.2026C199.485 20.2952 197.008 18.144 194.183 18.144C191.357 18.144 188.88 20.2513 188.88 24.1587Z" fill="white"/><path d="M163.184 11.6027C166.4 11.6027 169.138 13.0954 170.616 15.3344V3.96375H178.092V36.4515H170.616V32.9393C169.312 35.1783 166.748 36.8027 163.14 36.8027C157.186 36.8027 152.491 31.8856 152.491 24.1588C152.491 16.432 157.186 11.6027 163.184 11.6027ZM160.054 24.1588C160.054 28.0661 162.532 30.2612 165.357 30.2612C168.182 30.2612 170.66 28.11 170.66 24.2027C170.66 20.2954 168.182 18.1442 165.357 18.1442C162.532 18.1442 160.054 20.2515 160.054 24.1588Z" fill="white"/><path d="M142.006 23.1489C142.006 19.8123 140.137 17.9684 137.356 17.9684C134.487 17.9684 132.661 19.8123 132.661 23.1489V36.4513H125.229V11.9538H132.661V15.2465C134.139 13.1392 136.747 11.6904 140.007 11.6904C145.657 11.6904 149.395 15.5538 149.395 22.1392V36.4513H142.006V23.1489Z" fill="white"/><path d="M109.31 37.022C102.182 37.022 96.8359 32.1927 96.8359 24.2025C96.8359 16.2123 102.312 11.383 109.441 11.383C116.569 11.383 122.045 16.2123 122.045 24.2025C122.045 32.1927 116.482 37.022 109.31 37.022ZM104.355 24.2025C104.355 28.3293 106.659 30.3049 109.31 30.3049C111.962 30.3049 114.483 28.3293 114.483 24.2025C114.483 20.0318 112.005 18.1001 109.397 18.1001C106.746 18.1001 104.355 20.0318 104.355 24.2025Z" fill="white"/><path d="M52.8496 11.9538H60.2821V15.0709C61.7164 13.0514 64.2374 11.6904 67.3668 11.6904C71.0613 11.6904 74.0169 13.3148 75.6686 16.2563C77.2768 13.666 80.2759 11.6904 83.84 11.6904C89.8381 11.6904 93.7065 15.5538 93.7065 22.1392V36.4513H86.3175V23.1489C86.3175 19.944 84.4485 18.188 81.6667 18.188C78.7981 18.188 77.016 19.944 77.016 23.1489V36.4513H69.627V23.1489C69.627 19.944 67.758 18.188 64.9763 18.188C62.1076 18.188 60.2821 19.944 60.2821 23.1489V36.4513H52.8496V11.9538Z" fill="white"/><path d="M236.725 31.4375C236.725 30.4075 236.936 29.5107 237.359 28.7473C237.782 27.9718 238.366 27.372 239.112 26.9479C239.871 26.5238 240.735 26.3117 241.705 26.3117C242.96 26.3117 243.992 26.6086 244.801 27.2023C245.621 27.7961 246.162 28.6201 246.423 29.6743H244.595C244.421 29.0685 244.079 28.5898 243.57 28.2384C243.072 27.887 242.451 27.7113 241.705 27.7113C240.735 27.7113 239.951 28.0385 239.355 28.6928C238.758 29.335 238.459 30.2499 238.459 31.4375C238.459 32.6371 238.758 33.5641 239.355 34.2184C239.951 34.8728 240.735 35.2 241.705 35.2C242.451 35.2 243.072 35.0303 243.57 34.691C244.067 34.3517 244.409 33.867 244.595 33.2369H246.423C246.15 34.2548 245.602 35.0727 244.782 35.6907C243.961 36.2966 242.935 36.5996 241.705 36.5996C240.735 36.5996 239.871 36.3875 239.112 35.9634C238.366 35.5393 237.782 34.9394 237.359 34.1639C236.936 33.3884 236.725 32.4796 236.725 31.4375Z" fill="white"/><path d="M272.121 26.2935C272.916 26.2935 273.625 26.4571 274.247 26.7843C274.868 27.0993 275.36 27.578 275.72 28.2202C276.081 28.8625 276.261 29.644 276.261 30.565V36.436H274.582V30.8013C274.582 29.8076 274.328 29.0503 273.818 28.5292C273.32 27.996 272.643 27.7295 271.785 27.7295C270.902 27.7295 270.2 28.0082 269.677 28.5656C269.155 29.1109 268.894 29.9046 268.894 30.9467V36.436H267.216V30.8013C267.216 29.8076 266.961 29.0503 266.451 28.5292C265.953 27.996 265.276 27.7295 264.418 27.7295C263.535 27.7295 262.833 28.0082 262.31 28.5656C261.788 29.1109 261.527 29.9046 261.527 30.9467V36.436H259.83V26.4753H261.527V27.9112C261.863 27.3902 262.31 26.9903 262.87 26.7116C263.442 26.4329 264.07 26.2935 264.754 26.2935C265.612 26.2935 266.37 26.4813 267.029 26.857C267.688 27.2326 268.179 27.784 268.502 28.511C268.788 27.8082 269.261 27.2629 269.92 26.8752C270.579 26.4874 271.312 26.2935 272.121 26.2935Z" fill="white"/><path d="M252.871 36.5996C251.913 36.5996 251.043 36.3875 250.26 35.9634C249.489 35.5393 248.88 34.9394 248.432 34.1639C247.997 33.3763 247.779 32.4675 247.779 31.4375C247.779 30.4196 248.003 29.5229 248.451 28.7473C248.911 27.9597 249.532 27.3599 250.316 26.9479C251.099 26.5238 251.976 26.3117 252.945 26.3117C253.915 26.3117 254.792 26.5238 255.575 26.9479C256.358 27.3599 256.974 27.9536 257.421 28.7292C257.882 29.5047 258.112 30.4075 258.112 31.4375C258.112 32.4675 257.875 33.3763 257.403 34.1639C256.943 34.9394 256.315 35.5393 255.519 35.9634C254.723 36.3875 253.841 36.5996 252.871 36.5996ZM252.871 35.1454C253.48 35.1454 254.052 35.0061 254.587 34.7274C255.121 34.4487 255.55 34.0306 255.873 33.4732C256.209 32.9158 256.377 32.2372 256.377 31.4375C256.377 30.6377 256.215 29.9591 255.892 29.4017C255.569 28.8443 255.146 28.4323 254.624 28.1657C254.102 27.887 253.536 27.7476 252.927 27.7476C252.305 27.7476 251.733 27.887 251.211 28.1657C250.701 28.4323 250.291 28.8443 249.98 29.4017C249.669 29.9591 249.514 30.6377 249.514 31.4375C249.514 32.2493 249.663 32.934 249.961 33.4914C250.272 34.0488 250.682 34.4669 251.192 34.7456C251.702 35.0122 252.262 35.1454 252.871 35.1454Z" fill="white"/><path d="M232.606 36.5996C232.111 36.5996 231.701 36.439 231.376 36.1178C231.063 35.7826 230.907 35.3707 230.907 34.8819C230.907 34.3931 231.063 33.9881 231.376 33.6669C231.701 33.3318 232.111 33.1642 232.606 33.1642C233.088 33.1642 233.485 33.3318 233.798 33.6669C234.11 33.9881 234.266 34.3931 234.266 34.8819C234.266 35.3707 234.11 35.7826 233.798 36.1178C233.485 36.439 233.088 36.5996 232.606 36.5996Z" fill="white"/></svg>
-  </div>
+  <div class="logo-container anim-fade" style="--d:.8s"><span class="logo-slot"></span></div>
 </div>
 
 <script>
 (function(){
+  var LOGO='<svg class="monday-logo" viewBox="0 0 282 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.68474 35.762C3.70108 35.7602 1.87466 34.7272 0.914601 33.0642C-0.0454546 31.4011 0.0120846 29.3698 1.06488 27.7591L10.8879 12.7341C11.8969 11.0981 13.7529 10.1154 15.7356 10.1675C17.7182 10.2196 19.5153 11.2982 20.4292 12.9847C21.3431 14.6713 21.2298 16.7001 20.1335 18.2836L10.3163 33.3086C9.31775 34.8373 7.56703 35.7647 5.68474 35.762Z" fill="#FB275D"/><path d="M22.4209 35.7618C20.4405 35.7601 18.6171 34.7296 17.6586 33.0704C16.7001 31.4113 16.7576 29.3849 17.8086 27.778L27.6127 12.7887C28.6058 11.1288 30.4684 10.1226 32.4659 10.1668C34.4635 10.211 36.2755 11.2985 37.1875 13.0005C38.0995 14.7025 37.9651 16.7459 36.8373 18.325L27.0332 33.3143C26.0386 34.836 24.296 35.7607 22.4209 35.7618Z" fill="#FFCC00"/><path d="M38.7383 35.7925C41.7384 35.7925 44.1705 33.3647 44.1705 30.3698C44.1705 27.3749 41.7384 24.947 38.7383 24.947C35.7382 24.947 33.3062 27.3749 33.3062 30.3698C33.3062 33.3647 35.7382 35.7925 38.7383 35.7925Z" fill="#00CA72"/><path d="M214.619 45.1879L219.096 34.827L209.273 11.9539H217.531L223.138 26.749L228.875 11.9539H236.786L222.617 45.1879H214.619Z" fill="white"/><path d="M191.966 11.6026C195.617 11.6026 198.181 13.2709 199.485 15.4221V11.9538H206.918V36.4513H199.485V32.983C198.138 35.1342 195.574 36.8025 191.966 36.8025C186.011 36.8025 181.317 31.8855 181.317 24.1587C181.317 16.4318 186.011 11.6026 191.966 11.6026ZM188.88 24.1587C188.88 28.066 191.357 30.2611 194.183 30.2611C197.008 30.2611 199.485 28.1099 199.485 24.2026C199.485 20.2952 197.008 18.144 194.183 18.144C191.357 18.144 188.88 20.2513 188.88 24.1587Z" fill="white"/><path d="M163.184 11.6027C166.4 11.6027 169.138 13.0954 170.616 15.3344V3.96375H178.092V36.4515H170.616V32.9393C169.312 35.1783 166.748 36.8027 163.14 36.8027C157.186 36.8027 152.491 31.8856 152.491 24.1588C152.491 16.432 157.186 11.6027 163.184 11.6027ZM160.054 24.1588C160.054 28.0661 162.532 30.2612 165.357 30.2612C168.182 30.2612 170.66 28.11 170.66 24.2027C170.66 20.2954 168.182 18.1442 165.357 18.1442C162.532 18.1442 160.054 20.2515 160.054 24.1588Z" fill="white"/><path d="M142.006 23.1489C142.006 19.8123 140.137 17.9684 137.356 17.9684C134.487 17.9684 132.661 19.8123 132.661 23.1489V36.4513H125.229V11.9538H132.661V15.2465C134.139 13.1392 136.747 11.6904 140.007 11.6904C145.657 11.6904 149.395 15.5538 149.395 22.1392V36.4513H142.006V23.1489Z" fill="white"/><path d="M109.31 37.022C102.182 37.022 96.8359 32.1927 96.8359 24.2025C96.8359 16.2123 102.312 11.383 109.441 11.383C116.569 11.383 122.045 16.2123 122.045 24.2025C122.045 32.1927 116.482 37.022 109.31 37.022ZM104.355 24.2025C104.355 28.3293 106.659 30.3049 109.31 30.3049C111.962 30.3049 114.483 28.3293 114.483 24.2025C114.483 20.0318 112.005 18.1001 109.397 18.1001C106.746 18.1001 104.355 20.0318 104.355 24.2025Z" fill="white"/><path d="M52.8496 11.9538H60.2821V15.0709C61.7164 13.0514 64.2374 11.6904 67.3668 11.6904C71.0613 11.6904 74.0169 13.3148 75.6686 16.2563C77.2768 13.666 80.2759 11.6904 83.84 11.6904C89.8381 11.6904 93.7065 15.5538 93.7065 22.1392V36.4513H86.3175V23.1489C86.3175 19.944 84.4485 18.188 81.6667 18.188C78.7981 18.188 77.016 19.944 77.016 23.1489V36.4513H69.627V23.1489C69.627 19.944 67.758 18.188 64.9763 18.188C62.1076 18.188 60.2821 19.944 60.2821 23.1489V36.4513H52.8496V11.9538Z" fill="white"/></svg>';
+  document.querySelectorAll('.logo-slot').forEach(function(s){s.innerHTML=LOGO;});
   var current=0,slides=[];
   function init(){
     slides=document.querySelectorAll('[data-slide-index]');
@@ -453,38 +764,31 @@ em,i,.italic{font-style:normal!important}
       else if(e.key==='ArrowLeft'){e.preventDefault();show(current-1);}
     });
     var sx=0;
-    document.addEventListener('touchstart',function(e){sx=e.changedTouches[0].screenX;});
-    document.addEventListener('touchend',function(e){
-      var d=sx-e.changedTouches[0].screenX;
-      if(Math.abs(d)>50){d>0?show(current+1):show(current-1);}
-    });
+    document.addEventListener('touchstart',function(e){sx=e.changedTouches[0].screenX;},{passive:true});
+    document.addEventListener('touchend',function(e){var d=sx-e.changedTouches[0].screenX;if(Math.abs(d)>50){d>0?show(current+1):show(current-1);}});
   }
   function show(n){
-    if(n>=slides.length)current=0;
-    else if(n<0)current=slides.length-1;
-    else current=n;
+    if(n>=slides.length)current=0;else if(n<0)current=slides.length-1;else current=n;
     slides.forEach(function(s,i){s.classList.toggle('slide-active',i===current);});
+    // restart CSS animations by forcing reflow on the active slide
+    var act=slides[current];void act.offsetWidth;
     update();
   }
   function addUI(){
-    var c=document.createElement('div');
-    c.id='sc';
-    c.style.cssText='position:fixed;bottom:3vmin;right:3vmin;font-family:Poppins,sans-serif;font-size:1.8vmin;color:#a0a0a0;cursor:pointer;user-select:none;padding:1vmin 2vmin;border-radius:999px;transition:all .2s;z-index:100;';
-    c.addEventListener('click',function(){
-      var v=prompt('Ir para slide (1-'+slides.length+'):',String(current+1));
-      if(v){var n=parseInt(v,10);if(!isNaN(n)&&n>=1&&n<=slides.length)show(n-1);}
-    });
+    var c=document.createElement('div');c.id='sc';
+    c.style.cssText='position:fixed;bottom:2.6vmin;right:2.8vmin;font-family:Poppins,sans-serif;font-size:1.7vmin;color:#a0a0a0;cursor:pointer;user-select:none;padding:.9vmin 1.9vmin;border-radius:999px;transition:all .2s;z-index:120;';
+    c.addEventListener('click',function(){var v=prompt('Ir para slide (1-'+slides.length+'):',String(current+1));if(v){var n=parseInt(v,10);if(!isNaN(n)&&n>=1&&n<=slides.length)show(n-1);}});
     c.addEventListener('mouseover',function(){c.style.backgroundColor='#232427';c.style.color='#fff';});
     c.addEventListener('mouseout',function(){c.style.backgroundColor='transparent';c.style.color='#a0a0a0';});
     document.body.appendChild(c);
   }
   function update(){
-    var c=document.getElementById('sc');
-    if(c)c.textContent=(current+1)+' / '+slides.length;
+    var c=document.getElementById('sc');if(c)c.textContent=(current+1)+' / '+slides.length;
+    var p=document.getElementById('prog');if(p)p.style.width=((current+1)/slides.length*100)+'%';
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
-  else init();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
 </html>
+
